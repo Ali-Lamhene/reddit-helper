@@ -62,6 +62,43 @@ Tape **`/reprenons`** (ou écris simplement « reprenons », « on reprend », �
 
 Toutes les 30 minutes (ou au rythme que tu choisis), l'agent lit quelques communautés : les rapides en tri « rising », les lentes à tour de rôle, et ta niche à chaque passage. Il garde seulement les fils récents, peu commentés, où tu as quelque chose de vrai à dire, les note dans `private/watch.md` et te prévient. Il ne rédige rien sans toi. La veille tourne tant que la session Claude Code reste ouverte ; arrête-la quand tu veux.
 
+## Comment tout ça s'enchaîne
+
+Chaque étape remplit un fichier de `private/` que les suivantes relisent. Tu n'as rien à retenir :
+
+1. **`/init-reddit`** écrit ton profil (`profile.md`) : qui tu es sur Reddit, tes projets, ce que tu peux dire, ce que tu ne veux jamais dire.
+2. **`/niche`** lit ce profil et écrit une fiche par projet (`niches/<niche>.md`) : qui viser, où, avec quels mots, quels concurrents, et comment on écrit là-bas. Il note aussi les règles et le ton de chaque communauté (`subreddits/<sub>.md`).
+3. **`/voice`** lit tes anciens commentaires et le ton observé dans tes niches, et écrit ta fiche de voix (`voice.md`).
+4. **`/reprenons`** et **`/veille`** cherchent les fils où tu as quelque chose de vrai à dire, à partir du profil et des fiches de niche.
+5. **`/reddit-comments`** et **`/reddit-post`** rédigent avec ta voix, le bon registre et le ton de la communauté, en consultant `reddit-advisor` quand il le faut.
+6. Toi, tu relis, tu corriges si besoin, et **tu postes**. L'agent note le résultat dans `journal.md` et la leçon de chaque correction dans `voice.md`. La fois suivante, il écrit un peu plus comme toi.
+
+### Ce que tu reçois pour chaque commentaire
+
+Un brouillon à la fois, toujours dans le même ordre :
+
+1. le **lien** du fil ;
+2. **où répondre** : en haut du fil, ou sous le commentaire de quelqu'un (avec ses premiers mots pour le retrouver) ;
+3. **l'échange jusqu'ici**, en quelques lignes : qui a dit quoi, et ce que l'autre attend ;
+4. **la proposition** : l'angle choisi, le **registre** utilisé, puis le texte prêt à copier, dans la langue de la communauté, avec une traduction si besoin, et les points à vérifier avant de poster.
+
+Tu peux répondre « plus court », « plus drôle », « plus technique », « pas ce ton-là » : l'agent ajuste.
+
+## Le ton
+
+Ta fiche de voix a deux niveaux :
+
+- **la base**, qui ne change jamais : ce qui fait que c'est toi (majuscules ou pas, longueur, ce que tu ne fais jamais) ;
+- **des registres** selon le sujet : on n'écrit pas pareil une blague, un avis sur un anime, un retour d'expérience de dev ou des chiffres pour ta niche.
+
+Le ton se construit à partir de trois sources :
+
+- **tes anciens commentaires**, triés par registre ;
+- **ta niche** : `/niche` étudie les commentaires les plus votés de tes communautés principales et la façon d'écrire de tes concurrents. `/voice` te les montre comme exemples, pour t'aider à choisir. C'est surtout utile pour un compte neuf, qui n'a pas encore d'historique ;
+- **chaque communauté** : avant ton premier commentaire quelque part, l'agent regarde ce qui marche là-bas (longueur, humour, jargon) et ajuste le registre.
+
+Règle : on s'inspire, on ne copie jamais. Pas de phrase reprise à quelqu'un, et pas d'imitation d'un concurrent.
+
 ## Les skills
 
 À taper avec la barre oblique devant.
@@ -69,9 +106,9 @@ Toutes les 30 minutes (ou au rythme que tu choisis), l'agent lit quelques commun
 | Skill | Quand | Ce qu'il fait |
 | --- | --- | --- |
 | `/init-reddit` | Première fois | Configure ton compte, tes projets, tes intérêts, tes limites et ton rythme |
-| `/new-project` | « nouveau projet » | Ajoute un projet (faits, données réelles, limites, nom de niche), puis lance `niche` |
+| `/new-project` | Quand tu lances un nouveau projet | Ajoute un projet (faits, données réelles, limites, nom de niche), puis lance `niche` |
 | `/voice` | Après la niche, quand un brouillon ne sonne pas comme toi, ou pour changer de ton sur un post | Construit ta voix de base et tes registres par sujet ; note le ton d'une communauté avant ton premier commentaire ; apprend de chaque brouillon modifié ou refusé |
-| `/niche` | Pour chaque projet, puis environ une fois par mois | Personas, phrases du problème, communautés, questions qui reviennent, comptes à suivre, concurrents, précautions |
+| `/niche` | Pour chaque projet, puis environ une fois par mois | Personas, phrases du problème, communautés, questions qui reviennent, comptes à suivre, concurrents et leur façon d'écrire, ton qui marche, précautions |
 | `/reprenons` | Tous les jours | La session quotidienne complète |
 | `/veille` | Pendant la journée, avec `/loop` | Repère les fils frais à commenter |
 | `/reddit-comments` | Quand tu colles ta boîte de réception ou un fil | Trie les réponses et prépare tes commentaires |
@@ -81,7 +118,7 @@ Toutes les 30 minutes (ou au rythme que tu choisis), l'agent lit quelques commun
 ## Les agents conseillers
 
 - **`reddit-advisor`** connaît les codes de Reddit et les règles de chaque communauté. Pose-lui tes questions (« je peux poster ça dans r/X ? », « pourquoi mon commentaire a été supprimé ? »). L'agent principal le consulte de lui-même avant chaque post, chaque mention d'un projet et chaque premier commentaire dans une communauté nouvelle pour toi.
-- **`marketing-advisor`** porte un regard neuf sur un projet : des personas du plus direct au plus indirect, où les trouver sur Reddit, et quels chiffres réels intéresseraient chacun. Il est appelé pendant l'exploration d'une niche, ou quand tu demandes « où trouver d'autres utilisateurs ? ». Il reçoit le projet, jamais tes données personnelles, et ses propositions sont vérifiées sur Reddit avant d'être gardées.
+- **`marketing-advisor`** porte un regard neuf sur un projet : des personas du plus direct au plus indirect, où les trouver sur Reddit, quels chiffres réels intéresseraient chacun, et les concurrents à vérifier. Il est appelé pendant l'exploration d'une niche, ou quand tu demandes « où trouver d'autres utilisateurs ? ». Il reçoit le projet, jamais tes données personnelles, et ses propositions sont vérifiées sur Reddit avant d'être gardées.
 
 ## La stratégie
 
@@ -116,6 +153,12 @@ Tout ce qui te concerne est rangé dans le dossier `private/` du repo, **exclu d
 | `self-promotion-slots.md` | Les communautés qui permettent de parler d'un projet à un endroit dédié |
 
 Ce qui est partagé entre nous : les skills (`.claude/skills/`), les agents (`.claude/agents/`), les modèles de fichiers (`templates/`), et les codes généraux de Reddit (`knowledge/reddit-codes.md`). Les fiches des communautés restent privées : chacun a ses propres niches, et ces fiches décrivent aussi ton activité.
+
+## Contribuer
+
+Une idée pour améliorer un skill, un agent ou un modèle ? Crée ta copie du repo (« fork »), fais tes changements, puis ouvre une pull request. Le propriétaire du repo la relit, puis l'accepte ou non.
+
+Vérifie avant d'envoyer que rien de `private/` ne s'y trouve, et que les exemples restent anonymes : pas de pseudo, pas de nom de projet, rien qui permette de retrouver ton compte.
 
 ## Les règles du jeu
 
