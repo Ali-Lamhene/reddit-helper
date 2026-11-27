@@ -50,7 +50,7 @@ Tape **`/reprenons`** (ou écris simplement « reprenons », « on reprend », �
 4. il trie les réponses que tu as reçues et prépare les tiennes ;
 5. il surveille ta niche et te propose des fils récents où tes données répondent à une vraie question ;
 6. il te propose des commentaires « karma » dans tes centres d'intérêt, jusqu'à ton objectif du jour ;
-7. il te rappelle ce qui est prévu, puis met à jour ton journal et ton état.
+7. il te rappelle ce qui est prévu, puis ferme la session avec `/reddit-stop` (voir plus bas).
 
 ### 3. La veille pendant la journée (facultatif)
 
@@ -62,6 +62,21 @@ Tape **`/reprenons`** (ou écris simplement « reprenons », « on reprend », �
 
 Toutes les 30 minutes (ou au rythme que tu choisis), l'agent lit quelques communautés : les rapides en tri « rising », les lentes à tour de rôle, et ta niche à chaque passage. Il garde seulement les fils récents, peu commentés, où tu as quelque chose de vrai à dire, les note dans `private/watch.md` et te prévient. Il ne rédige rien sans toi. La veille tourne tant que la session Claude Code reste ouverte ; arrête-la quand tu veux.
 
+### 4. Fermer la session : `/reddit-stop` (à ne pas oublier)
+
+Avant de quitter Claude Code, tape **`/reddit-stop`** (ou écris « on arrête », « fin de session »), puis `/exit`. **Ne ferme jamais Claude Code directement** : c'est cette étape qui sauvegarde ta session.
+
+`/reddit-stop` :
+
+1. note dans `journal.md` les commentaires et posts de la session qui n'y sont pas encore ;
+2. arrête la veille si elle tourne ;
+3. réécrit `state.md` : ce que tu attends (réponses, messages, modérateurs), ce qui est prévu, **les sujets en cours** (un brouillon pas fini, une décision à prendre, une question en suspens) et par quoi commencer la prochaine fois ;
+4. te dit en trois lignes ce qui a été sauvé, puis t'invite à taper `/exit`.
+
+Pourquoi c'est important : Claude Code ne se souvient de rien d'une session à l'autre. Tout ce qui n'est pas écrit dans `private/` est perdu. Grâce à `state.md`, le prochain `/reprenons` repart exactement où tu t'étais arrêté : tu n'as pas à te rappeler les sujets en cours, ni à les réexpliquer.
+
+`/reprenons` lance `/reddit-stop` tout seul à la fin de la session du jour. Mais si tu pars en cours de route, ou si tu as travaillé sans `/reprenons` (un post, une veille, une question), tape-le toi-même.
+
 ## Comment tout ça s'enchaîne
 
 Chaque étape remplit un fichier de `private/` que les suivantes relisent. Tu n'as rien à retenir :
@@ -72,6 +87,7 @@ Chaque étape remplit un fichier de `private/` que les suivantes relisent. Tu n'
 4. **`/reprenons`** et **`/veille`** cherchent les fils où tu as quelque chose de vrai à dire, à partir du profil et des fiches de niche.
 5. **`/reddit-comments`** et **`/reddit-post`** rédigent avec ta voix, le bon registre et le ton de la communauté, en consultant `reddit-advisor` quand il le faut.
 6. Toi, tu relis, tu corriges si besoin, et **tu postes**. L'agent note le résultat dans `journal.md` et la leçon de chaque correction dans `voice.md`. La fois suivante, il écrit un peu plus comme toi.
+7. **`/reddit-stop`** ferme la session : il complète `journal.md` et réécrit `state.md` avec les sujets en cours. Le prochain **`/reprenons`** lit `state.md` et reprend là où tu t'étais arrêté.
 
 ### Ce que tu reçois pour chaque commentaire
 
@@ -113,7 +129,7 @@ Règle : on s'inspire, on ne copie jamais. Pas de phrase reprise à quelqu'un, e
 | `/veille` | Pendant la journée, avec `/loop` | Repère les fils frais à commenter |
 | `/reddit-comments` | Quand tu colles ta boîte de réception ou un fil | Trie les réponses et prépare tes commentaires |
 | `/reddit-post` | Quand tu veux poster | Vérifie que le sujet est permis, choisit la communauté et le moment, prépare titre, texte et image |
-| `/reddit-stop` | Quand tu arrêtes, à n'importe quel moment | Note le journal, arrête la veille, écrit dans `state.md` les sujets en cours et par quoi reprendre, puis t'invite à taper `/exit` |
+| `/reddit-stop` | **À chaque fin de session**, avant `/exit` | Note le journal, arrête la veille, écrit dans `state.md` les sujets en cours et par quoi reprendre, puis t'invite à taper `/exit`. Sans lui, la prochaine session ne sait pas où tu en étais |
 | `/account-health` | À chaque session (léger), chaque semaine (complet) | Vérifie que ton compte n'est pas filtré ou en shadowban |
 
 ## Les agents conseillers
@@ -147,7 +163,7 @@ Tout ce qui te concerne est rangé dans le dossier `private/` du repo, **exclu d
 | `profile.md` | Compte, communautés suivies, projets, intérêts, limites, rythme |
 | `voice.md` | Ta fiche de voix |
 | `niches/<niche>.md` | Une fiche par niche de projet |
-| `state.md` | Où tu en es (réécrit à la fin de chaque session) |
+| `state.md` | Où tu en es, sujets en cours et par quoi reprendre (réécrit par `/reddit-stop`) |
 | `journal.md` | Chaque commentaire et post, avec son résultat (jamais réécrit) |
 | `watch.md` | Les propositions de la veille |
 | `subreddits/<sub>.md` | Une fiche par communauté : ses règles et ce qui s'y passe |
