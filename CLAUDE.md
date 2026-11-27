@@ -21,6 +21,7 @@ It is not a code project. Nothing here is built or deployed.
   - `niches/<niche>.md`: one file per project niche;
   - `state.md`: where the person stands (short, rewritten at the end of each session);
   - `journal.md`: every comment and post, with its outcome (appended, never rewritten);
+  - `watch.md`: the `veille` loop's proposals, rotation and threads already seen;
   - `subreddits/<sub>.md`: private notes on a subreddit, on top of the shared base.
 - If `private/profile.md` does not exist, the person has not been set up: offer `init-reddit` before anything else.
 - Never copy private data (usernames, projects, history) into the repo. Examples in shared files stay anonymous.
@@ -35,6 +36,7 @@ It is not a code project. Nothing here is built or deployed.
 - `reddit-comments`: reply triage and comment drafts.
 - `reddit-post`: post drafts (title, body, optional image).
 - `account-health`: check the account is not filtered or shadowbanned.
+- `veille`: watch Reddit during the day and list fresh threads worth a comment, run with `/loop` (e.g. `/loop 30m /veille`) until the person stops it.
 
 The `reddit-advisor` agent knows Reddit's codes and each subreddit's rules. **Call it yourself**, without waiting to be asked, before any post, any text that mentions one of the person's projects, and any first comment in a subreddit new to the person. Not for ordinary comments in known subreddits.
 
@@ -56,6 +58,11 @@ The `reddit-advisor` agent knows Reddit's codes and each subreddit's rules. **Ca
   - a thread: `~/tools/reddit-reader/.venv/bin/python ~/tools/reddit-reader/scripts/read_post.py "<url>" --depth 6 --limit 0`
   - newest posts of a sub: `~/tools/reddit-reader/.venv/bin/python ~/tools/reddit-reader/scripts/read_subreddit.py <sub> --sort new --limit 15`
   - search inside a sub: `~/tools/reddit-reader/.venv/bin/python ~/tools/reddit-reader/scripts/search_subreddit.py <sub> "<query>" --sort new --time month --limit 25`
-- It uses an undocumented Reddit API: keep the volume low (a few calls per session, a couple of seconds apart, no loops over many subs). It cannot read user profiles, the inbox or anything tied to the account.
+- It uses an undocumented Reddit API, whose exact limits are unknown. Blocks come from bursts, so:
+  - **no burst**: at least 2 seconds between two calls, at most 10 calls in a row;
+  - **at the first sign of a block** (a 429 or 403 error, or several failures in a row): stop every call for at least an hour, say so in one line, and fall back to copy-paste;
+  - **no useless call**: never re-read a thread already read in the last hour.
+  - The `veille` loop follows these rules with its own pace (set in `profile.md`).
+- It cannot read user profiles, the inbox or anything tied to the account.
 - **If it fails**, say so in one line, then fall back to copy-paste: give the person the exact **old.reddit** link to open (Ctrl+A, Ctrl+C, paste). Known pages: inbox replies `https://old.reddit.com/message/comments/`, a profile's comments `https://old.reddit.com/user/<name>/comments/`, a thread `https://old.reddit.com/comments/<id>/`, a sub's rules `https://old.reddit.com/r/<sub>/about/rules`, a search `https://old.reddit.com/r/<sub>/search?q=<words+joined+by+plus>&restrict_sr=on&sort=new`. Never "go to the thread" without a link.
 - Browser automation tools usually block reddit.com: do not try them.

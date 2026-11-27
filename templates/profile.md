@@ -46,6 +46,7 @@ What the person never wants said or shown (where they live, their job, their rea
 - Comments per day (goal):
 - Time per session:
 - Days available:
+- Watch (`veille` skill): every … minutes, … calls per pass (asked on the first run if blank)
 
 ## Promotion budget
 
