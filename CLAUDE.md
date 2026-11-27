@@ -37,6 +37,7 @@ It is not a code project. Nothing here is built or deployed.
 - `reddit-comments`: reply triage and comment drafts.
 - `reddit-post`: post drafts (title, body, optional image).
 - `account-health`: check the account is not filtered or shadowbanned.
+- `reddit-stop`: close a session (journal, watch loop, `state.md` with open topics), then the person types `/exit`.
 - `veille`: watch Reddit during the day and list fresh threads worth a comment, run with `/loop` (e.g. `/loop 30m /veille`) until the person stops it.
 
 The `reddit-advisor` agent knows Reddit's codes and each subreddit's rules. **Call it yourself**, without waiting to be asked, before any post, any text that mentions one of the person's projects, and any first comment in a subreddit new to the person. Not for ordinary comments in known subreddits.

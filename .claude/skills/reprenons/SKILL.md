@@ -11,7 +11,7 @@ If `private/profile.md` does not exist, offer `init-reddit` instead.
 
 ## 0. Where we stand
 
-Read `state.md`, the end of `journal.md`, `profile.md` and the priority niche file. Say in two or three lines: last session date, karma then, what was planned or awaited. If a planned action is due today, say it now.
+Read `state.md` (including its open topics), the end of `journal.md`, `profile.md` and the priority niche file. Say in two or three lines: last session date, karma then, what was planned or awaited. If a planned action is due today, say it now.
 
 ## 1. Check-in
 
@@ -51,6 +51,4 @@ Remind what is due in the coming days (a post, a follow-up, a rules check) and a
 
 ## 7. Close
 
-- Append every comment and post of the session to `journal.md`, with outcomes known so far, and rejected drafts with their reason.
-- Rewrite `state.md`: date, karma, last full health check, priority niche, project mentions over 7 days, what is awaited, what is planned, what to do first next time.
-- Remind the daily goal and say goodbye in one line.
+Remind the daily goal in one line, then run `reddit-stop` (journal, watch loop, `state.md`, goodbye).

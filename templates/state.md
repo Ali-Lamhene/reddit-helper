@@ -20,6 +20,12 @@ Dated actions (a post, a follow-up, a rules check).
 
 - YYYY-MM-DD:
 
+## Open topics
+
+Started and not finished (a draft in progress, a decision to take, a change to the repo, a question to the person), one line each with where it stands.
+
+-
+
 ## Next session
 
 What to do first.

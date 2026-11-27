@@ -113,6 +113,7 @@ Règle : on s'inspire, on ne copie jamais. Pas de phrase reprise à quelqu'un, e
 | `/veille` | Pendant la journée, avec `/loop` | Repère les fils frais à commenter |
 | `/reddit-comments` | Quand tu colles ta boîte de réception ou un fil | Trie les réponses et prépare tes commentaires |
 | `/reddit-post` | Quand tu veux poster | Vérifie que le sujet est permis, choisit la communauté et le moment, prépare titre, texte et image |
+| `/reddit-stop` | Quand tu arrêtes, à n'importe quel moment | Note le journal, arrête la veille, écrit dans `state.md` les sujets en cours et par quoi reprendre, puis t'invite à taper `/exit` |
 | `/account-health` | À chaque session (léger), chaque semaine (complet) | Vérifie que ton compte n'est pas filtré ou en shadowban |
 
 ## Les agents conseillers
