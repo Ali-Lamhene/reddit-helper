@@ -21,6 +21,7 @@ Ask for the news, in one message:
 - private messages or chats received;
 - posts or comments removed, or mod messages;
 - anything posted without the agent (add it to the journal);
+- communities joined or left since last time, including any proposed but not confirmed yet (update the list in `profile.md`);
 - news from the projects: new feature, first users, new data. These are often the best material for comments and posts.
 
 ## 2. Health
@@ -41,6 +42,8 @@ Pick the niche: the priority one, or rotate when there are several (do not open 
 ## 5. Karma comments
 
 Until the daily goal in `profile.md` is reached: fresh threads in the person's interests (from `profile.md`), where they have something real to say. Ask their real opinion on any personal topic before drafting. Draft with `reddit-comments`.
+
+When a new topic of interest comes up, propose the matching community, unless it is already in the "Communities already followed" list of `profile.md`. After proposing a community, ask the person whether they joined it (in the same session, or at the next check-in if they wanted to look first), and add it to the list when they did, with the date. The list must always be up to date.
 
 ## 6. Planned actions
 

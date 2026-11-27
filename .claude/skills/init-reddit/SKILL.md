@@ -19,17 +19,13 @@ If `private/profile.md` exists, ask whether to redo the setup or only update one
 - **Existing**: username, roughly when it was created, active or dormant, current karma (post and comment). Note it for the `voice` skill, which will read past comments.
 - **New, or about to be created**: advise a personal-sounding username, never the project's name (a brand account is distrusted and cannot take part in other communities naturally). Tell them a new account will be filtered in many subs for a few weeks; the first weeks are for ordinary participation.
 - One account only: warn that running several accounts that interact is forbidden (sockpuppets).
+- **Existing account, communities already followed**: ask them to paste `https://old.reddit.com/subreddits/mine/` (Ctrl+A, Ctrl+C). Store the list in `profile.md`, split into "close to a project" and "other". The agent never proposes a followed community as a new one.
 
 ## 2. The projects
 
-For each project to make known, one at a time:
+For each project to make known, one at a time, follow steps 1 to 6 of the `new-project` skill (what and for whom, stage, honest facts, real data, limits specific to the project, niche name). Keep the answers for the summary: `profile.md` is written at the end of the setup, not by `new-project` here.
 
-- what it does in one sentence, and for whom;
-- its stage (idea, building, live);
-- what can honestly be said about it (facts only);
-- the **real data or first-hand experience** the person has or can produce (figures, measurements, lessons learned). Explain why it matters: on Reddit, answering someone's question with real numbers works far better than any pitch.
-
-Ask whether there is another project; stop when they say no. Each project gets a niche name (short, kebab-case).
+Ask whether there is another project; stop when they say no. A project added later goes through `new-project` alone.
 
 ## 3. Interests outside the projects
 

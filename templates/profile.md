@@ -9,6 +9,13 @@ Filled by `init-reddit`, kept in `private/profile.md`. Update it whenever the pe
 - Karma at setup: post … / comment …
 - Language(s) the person writes in on Reddit:
 
+### Communities already followed
+
+From `https://old.reddit.com/subreddits/mine/`, dated. Never propose one of these as a new community.
+
+- Close to a project:
+- Other:
+
 ## Projects
 
 One block per project. Each project has its niche file in `niches/`.
