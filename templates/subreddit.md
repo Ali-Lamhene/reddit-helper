@@ -14,6 +14,10 @@ Quote the rule numbers and their exact words when they bear on what we do (self-
 
 Allowed? Where and when (dedicated thread, day), with disclosure? Add any dedicated slot to `private/self-promotion-slots.md`.
 
+## Tone that works
+
+From the most upvoted posts and comments of the week (date it): length, data or anecdote, jargon, humour, openers, how builders disclose. Inspiration only, never copied.
+
 ## Observed
 
 What happened to posts and comments there (removed, what works), dated.

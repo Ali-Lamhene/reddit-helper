@@ -41,9 +41,13 @@ From the threads read, list the questions that come back, with the person's exac
 
 Members who answer well and are listened to, and people who asked the question the project answers. They are never contacted cold; they show where the good discussions are. Note why each one matters, and whether they invited contact (their words, where, when): a private reply is possible only to someone who invited it on that topic, or who asks where the figures come from or looks for such a tool, with the affiliation disclosed.
 
-## 6. Competitors
+## 6. Competitors and how the niche writes
 
-Builders of similar tools seen in the threads. Do not comment in their threads (it gives them reach) and never criticise them.
+- Start from the competitors proposed by `marketing-advisor` (marked "to check") and the builders and tools seen in the threads. Check each name with one search in the main sub of the niche; keep only those really talked about.
+- For each one: what people say about it, good and bad (the gaps are often the project's best angle), and **how its builders write on Reddit** when they do: length, tone, how they disclose ("full disclosure i'm building…"), what got upvoted or downvoted.
+- **How the niche writes**: for the two or three main subs, read the top posts of the week (`read_subreddit.py <sub> --sort top --limit 5`) and the comments of one of them (`read_post.py`). Note what the most upvoted comments share: length, data or anecdote, jargon, humour, openers. Write it under "Tone that works" in `private/subreddits/<sub>.md`.
+- These observations feed the `voice` skill, which comes after this one: it proposes them to the person as tones to choose from for the niche. Inspiration only, never copied.
+- Do not comment in competitors' threads (it gives them reach) and never criticise them.
 
 ## 7. Cautions
 
@@ -51,4 +55,6 @@ Legal or reputational limits of the topic (regulated sectors such as gambling, f
 
 ## Writing
 
-Show a short summary (subs kept per group, top questions) and ask for validation, then write `private/niches/<niche>.md` with today's date as "Last explored".
+Show a short summary (subs kept per group, top questions, competitors, tone that works) and ask for validation, then write `private/niches/<niche>.md` with today's date as "Last explored".
+
+Next: if the voice sheet does not exist yet, or has no register for this niche, run `voice` now so it can use the tone observations.

@@ -31,7 +31,7 @@ It is not a code project. Nothing here is built or deployed.
 
 - `init-reddit`: first setup of a person (account, projects, interests, limits, pace).
 - `new-project`: add a project to make known (facts, real data, limits, niche name), then explore its niche.
-- `voice`: build and update the voice sheet.
+- `voice`: build and update the voice sheet (a base voice plus registers by topic), after the niche exploration so it can use the tone observed there.
 - `niche`: explore a project's niche (subreddits, recurring questions, accounts to watch, competitors).
 - `reprenons`: the daily session, triggered by "reprenons" (or "on reprend", "let's resume").
 - `reddit-comments`: reply triage and comment drafts.

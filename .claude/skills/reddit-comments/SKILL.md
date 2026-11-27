@@ -20,6 +20,7 @@ When the person pastes their inbox, check the journal for what was already answe
 - Read the whole thread. Never repeat what someone already said; bring something new (a number, a first-hand experience, a precise detail).
 - Reply under the comment your idea extends, not top-level by default.
 - Ask the person's real opinion or experience on any topic you do not already know from their files. Never invent a taste, an event or a result.
+- Pick the register in `voice.md` that fits the topic (humour, hobbies, tech, niche data, general…), keep the base, and adjust to the "Tone that works" of `private/subreddits/<sub>.md`. If the sub has none and it is the person's first comment there, note its tone first (`voice`, step 4). Say which register you used; the person can ask for another ("funnier", "more technical").
 - Check the subreddit's rules in `private/subreddits/<sub>.md`. If they are missing, call `reddit-advisor` or ask for a copy-paste of `https://old.reddit.com/r/<sub>/about/rules`, then save them.
 - Call `reddit-advisor` yourself when the draft mentions a project, or when it is the person's first comment in that subreddit.
 - If a project would be mentioned: count project mentions over the last 7 days in `journal.md`; warn if the budget in `profile.md` is reached.
@@ -37,4 +38,4 @@ End with one question: adjust this draft, or move to the next one.
 
 ## After
 
-When the person posts or rejects a draft, append it to `journal.md` (with the reason for a rejection) and, if they changed it, record the lesson with the `voice` skill.
+When the person posts or rejects a draft, append it to `journal.md` (with the reason for a rejection) and, if they changed it, record the lesson and its register with the `voice` skill.

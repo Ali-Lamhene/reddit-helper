@@ -20,6 +20,8 @@ A good post brings people to the person instead of the person going to them. Sam
 - **Practical guide**: a problem of the niche and how to deal with it, from the person's real experience.
 - **Build in public / show the project**: only where the sub allows it (see `private/self-promotion-slots.md`), with the affiliation stated.
 
+Write in the register of `voice.md` that fits the topic, adjusted to the "Tone that works" of `private/subreddits/<sub>.md` (note it first with `voice`, step 4, if missing). Say which register you used; the person can ask for another.
+
 No link and no project name unless the sub allows them; a link in the body often triggers AutoModerator. One version per subreddit, adapted to it, never the same text pasted.
 
 ## 3. Handing over the post

@@ -25,6 +25,8 @@ For each persona, in a few lines:
 
 Then two or three paths you would test first, and why. Mark clearly what is new compared with the paths already known.
 
+Last, **competitors to check**: the tools or services you know in this domain, the angle each one occupies, and what the project does that they do not (from its honest facts only). You have no web access: mark every name "to check"; the main agent verifies them on Reddit.
+
 ## Limits
 
 - The guardrails of `CLAUDE.md` apply to every proposal: no direct promotion, no cold messages, no invented experience, no fake customer, disclose the affiliation when asked, no coordinated votes.

@@ -28,17 +28,17 @@ Tu peux aussi le demander avec tes mots (« reprenons », « je veux poster », 
 
 `/init-reddit` te pose une question à la fois :
 
+- **le lecteur Reddit** : vérifié, ou installé avec ta permission ;
 - **ton compte** : existant ou nouveau, karma, et la liste des communautés que tu suis déjà (pour ne jamais te les proposer comme nouvelles) ;
 - **tes projets** : pour chacun, ce qu'il fait et pour qui, son stade, ce qu'on peut en dire honnêtement, et surtout **les données réelles** que tu as ou peux mesurer (sur Reddit, répondre à une vraie question avec de vrais chiffres marche bien mieux qu'une présentation) ;
 - **tes centres d'intérêt** hors projets : ils font ton karma et montrent qu'il y a une vraie personne derrière le compte ;
 - **tes limites** : ce qui ne doit jamais être dit (où tu vis, ton nom, ton employeur…) ;
-- **ton rythme** : commentaires par jour, jours, budget de promotion ;
-- un test du lecteur Reddit.
+- **ton rythme** : commentaires par jour, jours, budget de promotion.
 
-Ensuite viennent :
+Ensuite viennent, dans cet ordre :
 
-- **la fiche de voix** (`/voice`) : l'agent lit tes anciens commentaires (ou explore un ton avec toi si le compte est neuf) pour que ses brouillons sonnent comme toi ;
-- **l'exploration de chaque niche** (`/niche`) : qui sont tes futurs utilisateurs, où ils posent leurs questions, avec quels mots, qui écouter, quels concurrents, quelles précautions.
+- **l'exploration de chaque niche** (`/niche`) : qui sont tes futurs utilisateurs (avec l'aide de `marketing-advisor`), où ils posent leurs questions, avec quels mots, qui écouter, quels concurrents, quelles précautions, et **comment on écrit dans ces communautés** (les commentaires les plus votés, la façon d'écrire des concurrents) ;
+- **la fiche de voix** (`/voice`) : une voix de base qui ne change jamais, et des **registres** selon le sujet (humour, loisirs, tech, données de la niche, questions générales). L'agent lit tes anciens commentaires, ou explore un ton avec toi si le compte est neuf, et te propose les tons observés dans ta niche comme inspiration, jamais comme copie.
 
 ### 2. Tous les jours
 
@@ -70,7 +70,7 @@ Toutes les 30 minutes (ou au rythme que tu choisis), l'agent lit quelques commun
 | --- | --- | --- |
 | `/init-reddit` | Première fois | Configure ton compte, tes projets, tes intérêts, tes limites et ton rythme |
 | `/new-project` | « nouveau projet » | Ajoute un projet (faits, données réelles, limites, nom de niche), puis lance `niche` |
-| `/voice` | Après l'init, ou quand un brouillon ne sonne pas comme toi | Construit et met à jour ta fiche de voix ; apprend de chaque brouillon modifié ou refusé |
+| `/voice` | Après la niche, quand un brouillon ne sonne pas comme toi, ou pour changer de ton sur un post | Construit ta voix de base et tes registres par sujet ; note le ton d'une communauté avant ton premier commentaire ; apprend de chaque brouillon modifié ou refusé |
 | `/niche` | Pour chaque projet, puis environ une fois par mois | Personas, phrases du problème, communautés, questions qui reviennent, comptes à suivre, concurrents, précautions |
 | `/reprenons` | Tous les jours | La session quotidienne complète |
 | `/veille` | Pendant la journée, avec `/loop` | Repère les fils frais à commenter |

@@ -52,7 +52,14 @@ Active, listened-to members, and people who asked the question the project answe
 
 ## Competitors
 
-Builders of similar tools. Do not comment in their threads (it gives them reach).
+Builders of similar tools. Do not comment in their threads (it gives them reach), never criticise them.
+
+| Competitor | Angle | What people say (good / bad) | How its builders write on Reddit |
+| --- | --- | --- | --- |
+
+## Tone that works in the niche
+
+What the most upvoted posts and comments of the main subs share (length, data or anecdote, jargon, humour, disclosure). Details per sub in `private/subreddits/<sub>.md`. Read by `voice` to propose a register for the niche.
 
 -
 

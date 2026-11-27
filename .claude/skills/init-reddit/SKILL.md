@@ -77,8 +77,8 @@ Show a short summary of the profile and ask for validation. Only then create `pr
 
 Say what comes next, in this order, one at a time:
 
-1. the voice sheet (`voice` skill), now if they have time;
-2. the niche exploration of each project (`niche` skill);
+1. the niche exploration of each project (`niche` skill), now if they have time: personas, communities, competitors and the tone that works there;
+2. the voice sheet (`voice` skill), which uses that tone to propose registers;
 3. then, every day, "reprenons".
 
 Mention the `reddit-advisor` agent once: they can ask it anything ("can I post this in r/X?", "why was my comment removed?"), and the main agent consults it on its own before every post and every project mention.
