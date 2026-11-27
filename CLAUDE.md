@@ -14,7 +14,7 @@ It is not a code project. Nothing here is built or deployed.
 
 ## Where things live
 
-- **Shared, versioned (this repo)**: skills in `.claude/skills/`, the `reddit-advisor` agent in `.claude/agents/`, file templates in `templates/`, the shared subreddit knowledge base in `knowledge/subreddits/`, Reddit's codes in `knowledge/reddit-codes.md`.
+- **Shared, versioned (this repo)**: skills in `.claude/skills/`, the `reddit-advisor` agent in `.claude/agents/`, file templates in `templates/`, Reddit's codes in `knowledge/reddit-codes.md`. Nothing tied to one person's niches or activity is shared: each person's subreddits differ.
 - **Private, never committed**: the person's data folder `private/` at the root of this repo, excluded by `.gitignore`. Never force it into Git (`git add -f`). It holds:
   - `profile.md`: account, projects, interests, personal limits, pace;
   - `voice.md`: the voice sheet;
@@ -22,7 +22,8 @@ It is not a code project. Nothing here is built or deployed.
   - `state.md`: where the person stands (short, rewritten at the end of each session);
   - `journal.md`: every comment and post, with its outcome (appended, never rewritten);
   - `watch.md`: the `veille` loop's proposals, rotation and threads already seen;
-  - `subreddits/<sub>.md`: private notes on a subreddit, on top of the shared base.
+  - `subreddits/<sub>.md`: one file per subreddit, its rules and what was observed there (template `templates/subreddit.md`);
+  - `self-promotion-slots.md`: subreddits that allow mentioning a project in a dedicated place.
 - If `private/profile.md` does not exist, the person has not been set up: offer `init-reddit` before anything else.
 - Never copy private data (usernames, projects, history) into the repo. Examples in shared files stay anonymous.
 

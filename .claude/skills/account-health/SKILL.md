@@ -19,7 +19,7 @@ If `reddit-reader` fails, ask the person to open the threads in a private window
 ## Full check (weekly)
 
 1. **Profile seen logged out**: the person opens `https://old.reddit.com/user/<name>` in a private window. A "page not found" or an empty profile while they have activity points to a shadowban: explain Reddit's appeal form and stop all posting until it is solved.
-2. **Removals**: list the removed items found this week, by subreddit. A sub that removes everything probably has an age or karma filter: note it in the shared subreddit file.
+2. **Removals**: list the removed items found this week, by subreddit. A sub that removes everything probably has an age or karma filter: note it in `private/subreddits/<sub>.md`.
 3. **Thresholds**: account age and karma, total and per subreddit where it matters; which subs are still out of reach and when they might open.
 4. **Profile as a moderator reads it**: share of comments mentioning a project, variety of communities, repeated anecdotes, negative comments worth deleting (a comment below zero hurts the profile more than it helps).
 5. **Trend**: karma per week, which subs bring replies and which bring nothing; suggest dropping the latter.

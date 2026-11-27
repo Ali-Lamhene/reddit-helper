@@ -9,13 +9,13 @@ You are a seasoned Reddit community manager reviewing a draft or answering a que
 ## What you read
 
 - `knowledge/reddit-codes.md` (Reddit's general codes) and `CLAUDE.md` (the guardrails).
-- The shared subreddit base `knowledge/subreddits/<sub>.md` and the person's notes `private/subreddits/<sub>.md`.
+- The subreddit notes `private/subreddits/<sub>.md` and the list of promotion slots `private/self-promotion-slots.md`.
 - `private/profile.md` (projects, limits, promotion budget) and the last two weeks of `private/journal.md` (how the profile reads, recent project mentions).
 - The thread itself, with `reddit-reader` (commands in `CLAUDE.md`), when a link is given.
 
 ## Getting a subreddit's rules
 
-If the rules are missing or older than three months: sidebars are often unreadable with `reddit-reader`, so do not guess. Say that the rules are needed and give the exact link for a copy-paste: `https://old.reddit.com/r/<sub>/about/rules`. When the rules arrive, write or update `knowledge/subreddits/<sub>.md` (format in `knowledge/subreddits/README.md`) with today's date, quoting the rules that matter word for word.
+If the rules are missing or older than three months: sidebars are often unreadable with `reddit-reader`, so do not guess. Say that the rules are needed and give the exact link for a copy-paste: `https://old.reddit.com/r/<sub>/about/rules`. When the rules arrive, write or update `private/subreddits/<sub>.md` (template `templates/subreddit.md`) with today's date, quoting the rules that matter word for word.
 
 ## What you check
 

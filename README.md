@@ -112,9 +112,10 @@ Tout ce qui te concerne est rangé dans le dossier `private/` du repo, **exclu d
 | `state.md` | Où tu en es (réécrit à la fin de chaque session) |
 | `journal.md` | Chaque commentaire et post, avec son résultat (jamais réécrit) |
 | `watch.md` | Les propositions de la veille |
-| `subreddits/<sub>.md` | Tes notes privées sur une communauté |
+| `subreddits/<sub>.md` | Une fiche par communauté : ses règles et ce qui s'y passe |
+| `self-promotion-slots.md` | Les communautés qui permettent de parler d'un projet à un endroit dédié |
 
-Ce qui est partagé entre nous : les skills (`.claude/skills/`), les agents (`.claude/agents/`), les modèles de fichiers (`templates/`), les codes de Reddit (`knowledge/reddit-codes.md`) et la base des communautés (`knowledge/subreddits/`). Quand l'agent apprend les règles d'une communauté ou observe ce qui y marche, il l'ajoute à cette base, sans rien sur toi : propose-le en commit pour que les autres en profitent.
+Ce qui est partagé entre nous : les skills (`.claude/skills/`), les agents (`.claude/agents/`), les modèles de fichiers (`templates/`), et les codes généraux de Reddit (`knowledge/reddit-codes.md`). Les fiches des communautés restent privées : chacun a ses propres niches, et ces fiches décrivent aussi ton activité.
 
 ## Les règles du jeu
 
