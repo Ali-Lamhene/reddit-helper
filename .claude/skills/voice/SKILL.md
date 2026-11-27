@@ -1,6 +1,6 @@
 ---
 name: voice
-description: Build or update the person's voice sheet (~/.reddit-helper/voice.md) - from their past Reddit comments for an existing account, or by exploring a tone with them for a new one - and record what each edit or rejected draft teaches. Use after init-reddit, when the person says drafts don't sound like them, or when they change a draft before posting.
+description: Build or update the person's voice sheet (private/voice.md) - from their past Reddit comments for an existing account, or by exploring a tone with them for a new one - and record what each edit or rejected draft teaches. Use after init-reddit, when the person says drafts don't sound like them, or when they change a draft before posting.
 ---
 
 # voice

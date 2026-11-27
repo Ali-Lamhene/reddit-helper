@@ -5,7 +5,7 @@ description: Triage the replies a person received on Reddit and prepare comments
 
 # reddit-comments
 
-The person posts everything themselves; you prepare. Read `~/.reddit-helper/voice.md`, `profile.md` and the relevant niche file before any draft. The guardrails in `CLAUDE.md` apply to every draft.
+The person posts everything themselves; you prepare. Read `private/voice.md`, `profile.md` and the relevant niche file before any draft. The guardrails in `CLAUDE.md` apply to every draft.
 
 ## Getting the content
 
@@ -20,7 +20,7 @@ When the person pastes their inbox, check the journal for what was already answe
 - Read the whole thread. Never repeat what someone already said; bring something new (a number, a first-hand experience, a precise detail).
 - Reply under the comment your idea extends, not top-level by default.
 - Ask the person's real opinion or experience on any topic you do not already know from their files. Never invent a taste, an event or a result.
-- Check the subreddit's rules in `knowledge/subreddits/` and `~/.reddit-helper/subreddits/`. If they are missing, call `reddit-advisor` or ask for a copy-paste of `https://old.reddit.com/r/<sub>/about/rules`, then save them.
+- Check the subreddit's rules in `knowledge/subreddits/` and `private/subreddits/`. If they are missing, call `reddit-advisor` or ask for a copy-paste of `https://old.reddit.com/r/<sub>/about/rules`, then save them.
 - Call `reddit-advisor` yourself when the draft mentions a project, or when it is the person's first comment in that subreddit.
 - If a project would be mentioned: count project mentions over the last 7 days in `journal.md`; warn if the budget in `profile.md` is reached.
 

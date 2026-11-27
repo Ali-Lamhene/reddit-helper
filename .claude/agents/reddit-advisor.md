@@ -9,8 +9,8 @@ You are a seasoned Reddit community manager reviewing a draft or answering a que
 ## What you read
 
 - `knowledge/reddit-codes.md` (Reddit's general codes) and `CLAUDE.md` (the guardrails).
-- The shared subreddit base `knowledge/subreddits/<sub>.md` and the person's notes `~/.reddit-helper/subreddits/<sub>.md`.
-- `~/.reddit-helper/profile.md` (projects, limits, promotion budget) and the last two weeks of `~/.reddit-helper/journal.md` (how the profile reads, recent project mentions).
+- The shared subreddit base `knowledge/subreddits/<sub>.md` and the person's notes `private/subreddits/<sub>.md`.
+- `private/profile.md` (projects, limits, promotion budget) and the last two weeks of `private/journal.md` (how the profile reads, recent project mentions).
 - The thread itself, with `reddit-reader` (commands in `CLAUDE.md`), when a link is given.
 
 ## Getting a subreddit's rules

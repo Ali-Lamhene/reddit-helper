@@ -20,7 +20,7 @@ Ouvre Claude Code dans ce dossier et écris **« reprenons »**. L'agent fait le
 
 ## Tes données
 
-Tout ce qui te concerne (compte, ton, projets, historique) est rangé dans `~/.reddit-helper/`, **hors de ce repo**. Rien de personnel n'est jamais commité ni partagé.
+Tout ce qui te concerne (compte, ton, projets, historique) est rangé dans le dossier `private/` du repo, **exclu de Git** par le `.gitignore`. Git l'ignore, donc rien de personnel n'est jamais commité ni partagé (sauf en forçant avec `git add -f`, à ne jamais faire sur ce dossier).
 
 Ce qui est partagé entre nous : les skills, l'agent conseiller et la base des sous-forums (`knowledge/subreddits/`). Quand l'agent apprend les règles d'un sous-forum, il les ajoute à cette base : propose-les en commit pour que les autres en profitent.
 

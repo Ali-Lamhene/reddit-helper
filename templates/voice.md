@@ -1,6 +1,6 @@
 # Voice sheet
 
-Filled by the `voice` skill, kept in `~/.reddit-helper/voice.md`. Read it before every draft.
+Filled by the `voice` skill, kept in `private/voice.md`. Read it before every draft.
 
 ## Summary
 

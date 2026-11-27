@@ -1,6 +1,6 @@
 ---
 name: init-reddit
-description: First setup of a person in reddit-helper - their Reddit account (existing or new), the projects to make known, real data they hold, interests outside the projects, personal limits and pace - written to ~/.reddit-helper/. Use when the person writes "init-reddit", when ~/.reddit-helper/profile.md does not exist, or when they want to redo their setup. Not Claude Code's /init.
+description: First setup of a person in reddit-helper - their Reddit account (existing or new), the projects to make known, real data they hold, interests outside the projects, personal limits and pace - written to private/. Use when the person writes "init-reddit", when private/profile.md does not exist, or when they want to redo their setup. Not Claude Code's /init.
 ---
 
 # init-reddit
@@ -9,9 +9,9 @@ Set up a new person. Ask one question at a time, in their language, and wait for
 
 ## 0. Welcome
 
-In three or four lines: what reddit-helper does (prepares, advises, keeps the history; the person posts), that their data stays in `~/.reddit-helper/` on their machine, and the guardrails in one sentence each (they post, nothing invented, no votes between friends). Say how many steps the setup has (six, then a summary) and start.
+In three or four lines: what reddit-helper does (prepares, advises, keeps the history; the person posts), that their data stays in `private/` on their machine, and the guardrails in one sentence each (they post, nothing invented, no votes between friends). Say how many steps the setup has (six, then a summary) and start.
 
-If `~/.reddit-helper/profile.md` exists, ask whether to redo the setup or only update one part.
+If `private/profile.md` exists, ask whether to redo the setup or only update one part.
 
 ## 1. The account
 
@@ -53,7 +53,7 @@ Check that `reddit-reader` works: run `~/tools/reddit-reader/.venv/bin/python ~/
 
 ## Summary and writing
 
-Show a short summary of the profile and ask for validation. Only then create `~/.reddit-helper/` with:
+Show a short summary of the profile and ask for validation. Only then create `private/` with:
 
 - `profile.md` from `templates/profile.md`;
 - `state.md` from `templates/state.md` (last session today, karma from step 1, priority niche = the first project's);

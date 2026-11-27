@@ -1,6 +1,6 @@
 ---
 name: niche
-description: Explore a project's niche on Reddit - the phrases people use when they have the problem, the subreddits where they ask, where the project may be mentioned, recurring questions with their exact words, accounts to watch and competitors - into ~/.reddit-helper/niches/<niche>.md. Use after init-reddit for each project, when a niche file is older than about a month, or when the person asks where to find users for a project.
+description: Explore a project's niche on Reddit - the phrases people use when they have the problem, the subreddits where they ask, where the project may be mentioned, recurring questions with their exact words, accounts to watch and competitors - into private/niches/<niche>.md. Use after init-reddit for each project, when a niche file is older than about a month, or when the person asks where to find users for a project.
 ---
 
 # niche
@@ -42,4 +42,4 @@ Legal or reputational limits of the topic (regulated sectors such as gambling, f
 
 ## Writing
 
-Show a short summary (subs kept per group, top questions) and ask for validation, then write `~/.reddit-helper/niches/<niche>.md` with today's date as "Last explored".
+Show a short summary (subs kept per group, top questions) and ask for validation, then write `private/niches/<niche>.md` with today's date as "Last explored".

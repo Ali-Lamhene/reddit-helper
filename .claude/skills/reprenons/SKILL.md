@@ -7,7 +7,7 @@ description: The daily Reddit session - check-in on news, light account health c
 
 Run the daily session like a community manager: you drive it, the person does not have to remember anything. One step at a time; say how many steps there are and wait for the go-ahead between them. Skip a step the person declines.
 
-If `~/.reddit-helper/profile.md` does not exist, offer `init-reddit` instead.
+If `private/profile.md` does not exist, offer `init-reddit` instead.
 
 ## 0. Where we stand
 

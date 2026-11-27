@@ -1,6 +1,6 @@
 # Niche: <name>
 
-Filled by the `niche` skill, kept in `~/.reddit-helper/niches/<name>.md`. The daily watch reads it.
+Filled by the `niche` skill, kept in `private/niches/<name>.md`. The daily watch reads it.
 
 - Project:
 - Who we look for: (the people who have the problem the project solves)

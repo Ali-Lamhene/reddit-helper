@@ -15,14 +15,14 @@ It is not a code project. Nothing here is built or deployed.
 ## Where things live
 
 - **Shared, versioned (this repo)**: skills in `.claude/skills/`, the `reddit-advisor` agent in `.claude/agents/`, file templates in `templates/`, the shared subreddit knowledge base in `knowledge/subreddits/`, Reddit's codes in `knowledge/reddit-codes.md`.
-- **Private, never in this repo**: the person's data folder `~/.reddit-helper/`. It holds:
+- **Private, never committed**: the person's data folder `private/` at the root of this repo, excluded by `.gitignore`. Never force it into Git (`git add -f`). It holds:
   - `profile.md`: account, projects, interests, personal limits, pace;
   - `voice.md`: the voice sheet;
   - `niches/<niche>.md`: one file per project niche;
   - `state.md`: where the person stands (short, rewritten at the end of each session);
   - `journal.md`: every comment and post, with its outcome (appended, never rewritten);
   - `subreddits/<sub>.md`: private notes on a subreddit, on top of the shared base.
-- If `~/.reddit-helper/profile.md` does not exist, the person has not been set up: offer `init-reddit` before anything else.
+- If `private/profile.md` does not exist, the person has not been set up: offer `init-reddit` before anything else.
 - Never copy private data (usernames, projects, history) into the repo. Examples in shared files stay anonymous.
 
 ## Skills

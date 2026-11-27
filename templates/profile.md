@@ -1,6 +1,6 @@
 # Profile
 
-Filled by `init-reddit`, kept in `~/.reddit-helper/profile.md`. Update it whenever the person's situation changes.
+Filled by `init-reddit`, kept in `private/profile.md`. Update it whenever the person's situation changes.
 
 ## Account
 

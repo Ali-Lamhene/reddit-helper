@@ -1,6 +1,5 @@
-# Private data never belongs here (it lives in ~/.reddit-helper/), but guard against copies.
+# Each person's private data (account, voice, niches, history). Never commit it.
 private/
-.reddit-helper/
 *.local.md
 
 # Claude Code local settings

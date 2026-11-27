@@ -1,6 +1,6 @@
 # State
 
-Kept in `~/.reddit-helper/state.md`. Short: rewritten at the end of every session, read at the start of the next one.
+Kept in `private/state.md`. Short: rewritten at the end of every session, read at the start of the next one.
 
 - Last session: YYYY-MM-DD
 - Karma: post … / comment … (on YYYY-MM-DD)
