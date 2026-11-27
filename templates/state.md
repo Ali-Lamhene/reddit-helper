@@ -28,6 +28,6 @@ Started and not finished (a draft in progress, a decision to take, a change to t
 
 ## Next session
 
-What to do first.
+What to do first, in this order: catch-up work (updates a repo change made necessary, tests of something new not tried yet), dated actions due soon, then the daily routine. `reprenons` announces this list first.
 
 -

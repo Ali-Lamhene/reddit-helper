@@ -26,7 +26,12 @@ Rewrite `state.md` (template `templates/state.md`), short:
 - **Waiting for**: replies, messages or mod answers expected;
 - **Planned**: dated actions (a post, a follow-up, a measurement, a rules check);
 - **Open topics**: anything started this session and not finished (a draft in progress, a decision to take, a change to the repo, a question to the person), each in one line with where it stands;
-- **Next session**: what to do first.
+- **Next session**: what to do first, in this order:
+  1. catch-up work: updates a change to the repo made necessary (a niche or voice file made before a new step existed), and tests of anything new not tried yet (an agent, a script, a skill);
+  2. dated actions due soon (from **Planned**);
+  3. then the daily routine (`reprenons`).
+
+  Name each catch-up item explicitly here, even if it is also in **Open topics**: `reprenons` announces this list first.
 
 Keep what is still true from the previous `state.md`; drop what is done.
 

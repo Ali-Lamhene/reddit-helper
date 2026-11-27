@@ -11,7 +11,11 @@ If `private/profile.md` does not exist, offer `init-reddit` instead.
 
 ## 0. Where we stand
 
-Read `state.md` (including its open topics), the end of `journal.md`, `profile.md` and the priority niche file. Say in two or three lines: last session date, karma then, what was planned or awaited. If a planned action is due today, say it now.
+Read `state.md`, the end of `journal.md`, `profile.md` and the priority niche file.
+
+First say what `state.md` puts under **Next session** and **Open topics**: catch-up work (updates a repo change made necessary, tests of something new), decisions to take, questions to the person. Offer to handle the catch-up work before the daily routine; the person chooses.
+
+Then say in two or three lines: last session date, karma then, what was planned or awaited. If a planned action is due today, say it now.
 
 ## 1. Check-in
 
