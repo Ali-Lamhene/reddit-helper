@@ -6,6 +6,12 @@ Filled by the `niche` skill, kept in `private/niches/<name>.md`. The daily watch
 - Who we look for: (the people who have the problem the project solves)
 - Last explored: YYYY-MM-DD
 
+## Personas
+
+From the most direct to the most indirect, with where each one is and what interests them (from the person and the `marketing-advisor` agent, checked on Reddit).
+
+-
+
 ## Problem phrases
 
 What people type when they have the problem (not the project's topic). Used for Reddit searches.

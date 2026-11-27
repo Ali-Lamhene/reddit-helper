@@ -7,9 +7,18 @@ description: Explore a project's niche on Reddit - the phrases people use when t
 
 Explore one niche at a time. Read the project's block in `profile.md` first. Template: `templates/niche.md`. Keep `reddit-reader` volume low: about ten calls for a full exploration, a couple of seconds apart.
 
-## 1. Who and which problem
+## 1. Who, which problem, and the paths to them
 
 With the person: who has the problem the project solves, and how they would describe it in their own words. Not the project's topic: the problem.
+
+Then the personas, from the most direct to the most indirect, and the paths to reach them:
+
+- Ask the person who they target and where they think these people are.
+- Call the `marketing-advisor` agent for a fresh eye: give it the project block from `profile.md` (no personal data), the facts of the public site, and the personas and paths already known. Present its proposals to the person one at a time, saying how sure it was of each.
+- Indirect paths are often the most direct: the people targeted also gather around the tools they use, their place, their hobby (e.g. the users of a local service in the communities of their city, or the players of a game in the communities of its streamers).
+- Every path is checked in step 3 (tone and rules) before it is kept. A community whose members reject the topic goes to "To avoid", however close its audience is.
+
+The strategy is the same everywhere: never direct promotion. In each community, share figures or information that interest that audience for their own sake, rare enough that people ask where they come from; then say honestly that it is the person's tool.
 
 ## 2. Problem phrases
 
@@ -30,7 +39,7 @@ From the threads read, list the questions that come back, with the person's exac
 
 ## 5. Accounts to watch
 
-Members who answer well and are listened to, and people who asked the question the project answers. They are never contacted cold; they show where the good discussions are. Note why each one matters.
+Members who answer well and are listened to, and people who asked the question the project answers. They are never contacted cold; they show where the good discussions are. Note why each one matters, and whether they invited contact (their words, where, when): a private reply is possible only to someone who invited it on that topic, or who asks where the figures come from or looks for such a tool, with the affiliation disclosed.
 
 ## 6. Competitors
 

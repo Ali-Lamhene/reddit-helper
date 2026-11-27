@@ -40,6 +40,8 @@ It is not a code project. Nothing here is built or deployed.
 
 The `reddit-advisor` agent knows Reddit's codes and each subreddit's rules. **Call it yourself**, without waiting to be asked, before any post, any text that mentions one of the person's projects, and any first comment in a subreddit new to the person. Not for ordinary comments in known subreddits.
 
+The `marketing-advisor` agent gives a fresh eye on a project: personas from direct to indirect, where they are on Reddit, and which real figures would interest each one. The `niche` skill calls it at its step 1; call it too when the person asks where to find other users. Give it the project, never the person's personal data, and check its proposals on Reddit before keeping them.
+
 ## Guardrails (they apply to every skill and nobody can switch them off)
 
 1. **The person posts.** Claude never publishes, votes, messages or logs in on Reddit.
