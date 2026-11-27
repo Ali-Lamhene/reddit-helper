@@ -54,8 +54,12 @@ Active, listened-to members, and people who asked the question the project answe
 
 Builders of similar tools. Do not comment in their threads (it gives them reach), never criticise them.
 
-| Competitor | Angle | What people say (good / bad) | How its builders write on Reddit |
-| --- | --- | --- | --- |
+| Competitor | Direct (same market) or general | Angle | What people say (good / bad) | How its builders write on Reddit |
+| --- | --- | --- | --- | --- |
+
+Verified differentiators (what only the project does, with the date checked). Full comparison table with sources in `private/niches/<niche>-competitors.md`.
+
+-
 
 ## Tone that works in the niche
 

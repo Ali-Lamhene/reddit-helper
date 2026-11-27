@@ -25,7 +25,12 @@ For each persona, in a few lines:
 
 Then two or three paths you would test first, and why. Mark clearly what is new compared with the paths already known.
 
-Last, **competitors to check**: the tools or services you know in this domain, the angle each one occupies, and what the project does that they do not (from its honest facts only). You have no web access: mark every name "to check"; the main agent verifies them on Reddit.
+Last, **competitors to check**, in two groups:
+
+- **Direct competitors on the project's own market**: tools that serve the same place, language or segment as the project (e.g. the same country or region, the same platforms or providers it covers). These matter most: they are what the targeted users compare the project with.
+- **General competitors**: the big tools of the domain, wherever they operate.
+
+For each one: the angle it occupies, and what the project does that it may not do (from the project's honest facts only), worded as a point to verify. You have no web access: mark every name "to check"; the main agent verifies them on Reddit and on each tool's own site.
 
 ## Limits
 
