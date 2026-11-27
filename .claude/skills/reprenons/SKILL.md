@@ -47,7 +47,7 @@ Start with the open proposals of `private/watch.md` (from the `veille` loop), dr
 
 Until the daily goal in `profile.md` is reached: fresh threads in the person's interests (from `profile.md`), where they have something real to say. Ask their real opinion on any personal topic before drafting. Draft with `reddit-comments`.
 
-When a new topic of interest comes up, propose the matching community, unless it is already in the "Communities already followed" list of `profile.md`. After proposing a community, ask the person whether they joined it (in the same session, or at the next check-in if they wanted to look first), and add it to the list when they did, with the date. The list must always be up to date.
+When a new topic of interest comes up, propose the matching community, unless it is already in the "Communities already followed" list of `profile.md`. Read its rules first (`scripts/read_rules.py`) and create `private/subreddits/<sub>.md`; propose it with the angle its rules allow, even when they forbid the project's topic (method, data, dev or curiosity can still help indirectly). After proposing a community, ask the person whether they joined it (in the same session, or at the next check-in if they wanted to look first), and add it to the list when they did, with the date. The list must always be up to date.
 
 ## 6. Planned actions
 

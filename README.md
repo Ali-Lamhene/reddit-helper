@@ -141,7 +141,7 @@ Règle : on s'inspire, on ne copie jamais. Pas de phrase reprise à quelqu'un, e
 
 - **La plupart de ton activité ne sert aucun projet** : participation sincère dans tes centres d'intérêt et les grandes communautés générales. C'est ce qui rend ton profil crédible.
 - **Jamais de promotion directe.** Dans chaque communauté, tu apportes des chiffres ou des infos qui intéressent ce public pour eux-mêmes, assez rares pour qu'on te demande d'où ils viennent. Alors seulement, tu dis franchement que c'est ton outil.
-- **Les chemins indirects comptent** : tes futurs utilisateurs se retrouvent aussi autour des outils qu'ils utilisent, de leur région, de leur loisir. L'agent vérifie le ton de chaque communauté avant d'y aller : certaines rejettent le sujet, même si leur public est le bon.
+- **Les chemins indirects comptent** : tes futurs utilisateurs se retrouvent aussi autour des outils qu'ils utilisent, de leur région, de leur loisir. L'agent vérifie le ton et les règles de chaque communauté avant d'y aller. Une communauté qui interdit le sujet de ton projet n'est pas forcément à fuir : un autre angle autorisé (méthode, données, dev, curiosité) peut t'y rendre crédible et t'aider indirectement. Seules celles où rien d'autorisé ne sert sont évitées.
 - **Pas de message privé à froid.** Un message privé seulement à quelqu'un qui l'a proposé sur ce sujet, ou qui demande d'où viennent tes chiffres.
 
 ## Lire Reddit

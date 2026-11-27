@@ -16,7 +16,7 @@ Then the personas, from the most direct to the most indirect, and the paths to r
 - Ask the person who they target and where they think these people are.
 - Call the `marketing-advisor` agent for a fresh eye: give it the project block from `profile.md` (no personal data), the facts of the public site, and the personas and paths already known. Present its proposals to the person one at a time, saying how sure it was of each.
 - Indirect paths are often the most direct: the people targeted also gather around the tools they use, their place, their hobby (e.g. the users of a local service in the communities of their city, or the players of a game in the communities of its streamers).
-- Every path is checked in step 3 (tone and rules) before it is kept. A community whose members reject the topic goes to "To avoid", however close its audience is.
+- Every path is checked in step 3 (tone and rules) before it is kept. A community whose rules or members reject the topic is not dropped for that alone: if an allowed angle (method, data, dev, curiosity) helps indirectly, it goes to "Credibility only" with that angle; "To avoid" is only for communities where nothing allowed serves.
 
 The strategy is the same everywhere: never direct promotion. In each community, share figures or information that interest that audience for their own sake, rare enough that people ask where they come from; then say honestly that it is the person's tool.
 
@@ -31,7 +31,7 @@ List 5 to 10 phrases people type when they have the problem (e.g. for a budgetin
 - `reddit-reader` only searches inside one sub. For a wider net, a web search such as `site:reddit.com "<phrase>"` can reveal more subs.
 - For each candidate sub, check: size, activity (`read_subreddit.py <sub> --sort new --limit 15`: are fresh posts getting answers?), tone, and whether threads asking the problem appear.
 
-Sort them into the three groups of the niche file: where future users ask, where the project may be mentioned (dedicated slots only, see `private/self-promotion-slots.md`), and to avoid (hostile, spam, off-topic, ruled by competitors). Read `private/subreddits/` first; for each sub kept, get its rules (`scripts/read_rules.py`, or `reddit-advisor`, or copy-paste of `https://old.reddit.com/r/<sub>/about/rules` if the script fails) and save them in `private/subreddits/<sub>.md` with the date (template `templates/subreddit.md`).
+Sort them into the four groups of the niche file: where future users ask, credibility only (the topic is not welcome but an allowed angle helps), where the project may be mentioned (dedicated slots only, see `private/self-promotion-slots.md`), and to avoid (nothing allowed serves: dead, spam, ruled by competitors, hostile to every angle). Read `private/subreddits/` first; for each sub kept, get its rules (`scripts/read_rules.py`, or `reddit-advisor`, or copy-paste of `https://old.reddit.com/r/<sub>/about/rules` if the script fails) and save them in `private/subreddits/<sub>.md` with the date (template `templates/subreddit.md`).
 
 ## 4. Recurring questions
 

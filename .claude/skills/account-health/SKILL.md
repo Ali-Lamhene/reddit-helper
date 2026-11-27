@@ -28,4 +28,4 @@ Write the date of the full check in `state.md`.
 
 ## When something is wrong
 
-Explain the likely cause in plain words, the fix (wait and participate, ask mods through modmail without presuming the reason, delete a bad comment, appeal a shadowban), and what to pause meanwhile. Call `reddit-advisor` when a subreddit's rules are involved.
+Explain the likely cause in plain words, the fix (wait and participate, ask mods through modmail without presuming the reason, delete a bad comment, appeal a shadowban), and what to pause meanwhile. When a post or comment was removed, read the sub's current rules (`scripts/read_rules.py`) to point to the likely rule, without presuming: only the mods know, ask them. Call `reddit-advisor` when a subreddit's rules are involved.

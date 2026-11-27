@@ -1,10 +1,11 @@
 # r/<sub>
 
-Kept in `private/subreddits/<sub>.md`, one file per subreddit, name in lowercase. Written or updated whenever the agent reads or receives the subreddit's rules or sees what happens there. Rules older than three months are asked again before a post or a project mention.
+Kept in `private/subreddits/<sub>.md`, one file per subreddit, name in lowercase. Written or updated whenever the agent reads or receives the subreddit's rules or sees what happens there. Rules older than three months are read again (`scripts/read_rules.py`) before a post or a project mention; copy-paste only if the script fails or a rule points to the wiki.
 
-- Rules read: YYYY-MM-DD (source: sidebar via copy-paste / reddit-reader / mod message)
+- Rules read: YYYY-MM-DD (source: scripts/read_rules.py / copy-paste / mod message)
 - Topic:
 - Size and activity:
+- Allowed angles: what the person can bring here within the rules (method, data, dev, curiosity, the project itself in a slot), even when the project's topic is forbidden
 
 ## Rules that matter
 

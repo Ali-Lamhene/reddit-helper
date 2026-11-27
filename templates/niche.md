@@ -32,7 +32,16 @@ Dedicated slots only (showcase threads, feedback days…), with the rule that al
 | Sub | Slot | Rule | Disclosure needed |
 | --- | --- | --- | --- |
 
+### Credibility only (never the project's name)
+
+Communities whose rules or members reject the project's topic, but where an allowed angle (method, data, dev, curiosity) helps indirectly.
+
+| Sub | Allowed angle | Rules checked |
+| --- | --- | --- |
+
 ### To avoid
+
+Only where nothing allowed serves, even indirectly (dead, off-target, hostile to every angle).
 
 | Sub | Why |
 | --- | --- |

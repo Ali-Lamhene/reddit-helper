@@ -26,7 +26,7 @@ From the "Rotation" section of `watch.md` and the lists in `profile.md` (communi
 - At least one call per pass goes to the priority niche (its main subs, or a search of one of its problem phrases with `--time day`), in rotation.
 - Default split for 5 calls: 2 fast, 3 slow (one of them the niche). Scale it to the number of calls set in the profile.
 - A sub not classified yet is read with `--sort new` once, and classified from the time span of its posts.
-- Never include a sub listed under "To avoid" in a niche file.
+- Never include a sub listed under "To avoid" in a niche file. A sub under "Credibility only" is read like any other, for its allowed angle only.
 
 ## 3. Read
 
@@ -40,7 +40,8 @@ A thread is kept only if all of these hold:
 - not crowded: few comments (under about 20; under about 50 for a rising thread in a big sub);
 - not already in "Seen" in `watch.md`, and the person has not already commented there (check `journal.md`);
 - the person has something real to say, from `profile.md` (interests, real data, experience) or a niche file (a recurring question their data answers);
-- nothing in the personal limits or the niche cautions forbids it.
+- nothing in the personal limits or the niche cautions forbids it;
+- the comment the person could write breaks none of the sub's rules. If `private/subreddits/<sub>.md` is missing, read the rules once with `scripts/read_rules.py` (it counts as a call of the pass) and create the file. A rule that forbids the project's topic does not rule out the sub: keep the thread when an allowed angle fits (method, data, dev, curiosity), and say which angle.
 
 Add every thread read, kept or not, to "Seen" with the date (drop entries older than 3 days).
 
