@@ -14,13 +14,19 @@ Ce n'est pas un projet de code : rien à compiler ni à déployer. Tout se passe
    ./scripts/install-reddit-reader.sh
    ```
    Il installe [reddit-reader](https://github.com/aebrer/reddit-reader) (licence MIT) dans `~/tools/reddit-reader`, à la version vérifiée. Il faut Python 3.10 ou plus.
-3. Ouvre Claude Code dans ce dossier et écris : `init-reddit`.
+3. Ouvre Claude Code dans ce dossier et tape : `/init-reddit` (avec la barre oblique au début).
+
+## Lancer un skill
+
+Un skill est une tâche toute prête (la configuration, la session du jour, la veille…). Pour en lancer un, tape **une barre oblique `/` suivie de son nom**, puis Entrée : par exemple `/reprenons`. Dès que tu tapes `/`, Claude Code affiche la liste des skills disponibles ; tu peux continuer à taper pour filtrer, ou choisir avec les flèches.
+
+Tu peux aussi le demander avec tes mots (« reprenons », « je veux poster », « nouveau projet ») : l'agent reconnaît la plupart des demandes. La barre oblique reste le moyen le plus sûr.
 
 ## Le parcours
 
 ### 1. La configuration (une fois)
 
-`init-reddit` te pose une question à la fois :
+`/init-reddit` te pose une question à la fois :
 
 - **ton compte** : existant ou nouveau, karma, et la liste des communautés que tu suis déjà (pour ne jamais te les proposer comme nouvelles) ;
 - **tes projets** : pour chacun, ce qu'il fait et pour qui, son stade, ce qu'on peut en dire honnêtement, et surtout **les données réelles** que tu as ou peux mesurer (sur Reddit, répondre à une vraie question avec de vrais chiffres marche bien mieux qu'une présentation) ;
@@ -31,12 +37,12 @@ Ce n'est pas un projet de code : rien à compiler ni à déployer. Tout se passe
 
 Ensuite viennent :
 
-- **la fiche de voix** (`voice`) : l'agent lit tes anciens commentaires (ou explore un ton avec toi si le compte est neuf) pour que ses brouillons sonnent comme toi ;
-- **l'exploration de chaque niche** (`niche`) : qui sont tes futurs utilisateurs, où ils posent leurs questions, avec quels mots, qui écouter, quels concurrents, quelles précautions.
+- **la fiche de voix** (`/voice`) : l'agent lit tes anciens commentaires (ou explore un ton avec toi si le compte est neuf) pour que ses brouillons sonnent comme toi ;
+- **l'exploration de chaque niche** (`/niche`) : qui sont tes futurs utilisateurs, où ils posent leurs questions, avec quels mots, qui écouter, quels concurrents, quelles précautions.
 
 ### 2. Tous les jours
 
-Écris **« reprenons »** (ou « on reprend », « let's resume »). L'agent mène la session :
+Tape **`/reprenons`** (ou écris simplement « reprenons », « on reprend », « let's resume »). L'agent mène la session :
 
 1. il fait le point (dernière session, ce qui était prévu) ;
 2. il te demande les nouvelles : karma, messages, posts supprimés, communautés rejointes, nouvelles de tes projets ;
@@ -52,21 +58,25 @@ Ensuite viennent :
 /loop 30m /veille
 ```
 
+`/loop` est une commande de Claude Code qui relance une tâche à intervalle régulier : ici le skill `/veille` toutes les 30 minutes.
+
 Toutes les 30 minutes (ou au rythme que tu choisis), l'agent lit quelques communautés : les rapides en tri « rising », les lentes à tour de rôle, et ta niche à chaque passage. Il garde seulement les fils récents, peu commentés, où tu as quelque chose de vrai à dire, les note dans `private/watch.md` et te prévient. Il ne rédige rien sans toi. La veille tourne tant que la session Claude Code reste ouverte ; arrête-la quand tu veux.
 
 ## Les skills
 
+À taper avec la barre oblique devant.
+
 | Skill | Quand | Ce qu'il fait |
 | --- | --- | --- |
-| `init-reddit` | Première fois | Configure ton compte, tes projets, tes intérêts, tes limites et ton rythme |
-| `new-project` | « nouveau projet » | Ajoute un projet (faits, données réelles, limites, nom de niche), puis lance `niche` |
-| `voice` | Après l'init, ou quand un brouillon ne sonne pas comme toi | Construit et met à jour ta fiche de voix ; apprend de chaque brouillon modifié ou refusé |
-| `niche` | Pour chaque projet, puis environ une fois par mois | Personas, phrases du problème, communautés, questions qui reviennent, comptes à suivre, concurrents, précautions |
-| `reprenons` | Tous les jours | La session quotidienne complète |
-| `veille` | Pendant la journée, avec `/loop` | Repère les fils frais à commenter |
-| `reddit-comments` | Quand tu colles ta boîte de réception ou un fil | Trie les réponses et prépare tes commentaires |
-| `reddit-post` | Quand tu veux poster | Vérifie que le sujet est permis, choisit la communauté et le moment, prépare titre, texte et image |
-| `account-health` | À chaque session (léger), chaque semaine (complet) | Vérifie que ton compte n'est pas filtré ou en shadowban |
+| `/init-reddit` | Première fois | Configure ton compte, tes projets, tes intérêts, tes limites et ton rythme |
+| `/new-project` | « nouveau projet » | Ajoute un projet (faits, données réelles, limites, nom de niche), puis lance `niche` |
+| `/voice` | Après l'init, ou quand un brouillon ne sonne pas comme toi | Construit et met à jour ta fiche de voix ; apprend de chaque brouillon modifié ou refusé |
+| `/niche` | Pour chaque projet, puis environ une fois par mois | Personas, phrases du problème, communautés, questions qui reviennent, comptes à suivre, concurrents, précautions |
+| `/reprenons` | Tous les jours | La session quotidienne complète |
+| `/veille` | Pendant la journée, avec `/loop` | Repère les fils frais à commenter |
+| `/reddit-comments` | Quand tu colles ta boîte de réception ou un fil | Trie les réponses et prépare tes commentaires |
+| `/reddit-post` | Quand tu veux poster | Vérifie que le sujet est permis, choisit la communauté et le moment, prépare titre, texte et image |
+| `/account-health` | À chaque session (léger), chaque semaine (complet) | Vérifie que ton compte n'est pas filtré ou en shadowban |
 
 ## Les agents conseillers
 
