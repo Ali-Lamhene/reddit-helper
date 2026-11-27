@@ -63,12 +63,13 @@ The `marketing-advisor` agent gives a fresh eye on a project: personas from dire
   - a thread: `<py> ~/tools/reddit-reader/scripts/read_post.py "<url>" --depth 6 --limit 0`
   - newest posts of a sub: `<py> ~/tools/reddit-reader/scripts/read_subreddit.py <sub> --sort new --limit 15`
   - search inside a sub: `<py> ~/tools/reddit-reader/scripts/search_subreddit.py <sub> "<query>" --sort new --time month --limit 25`
+  - a user's public posts and comments, as a logged-out stranger sees them: `<py> -I scripts/read_profile.py <name> --limit 100` (this repo's script, same method as `read_rules.py` below, reads `oauth.reddit.com/user/<name>/overview`; add `"oauth.reddit.com"` to `allowed_domains`). The account page (`/about`: age, exact karma) is refused to anonymous sessions: karma still comes from the person.
   - a sub's rules: `<py> -I scripts/read_rules.py <sub>` (this repo's script: it reuses the reader's anonymous session without changing the reader, and reads `oauth.reddit.com/r/<sub>/about/rules`; add `"oauth.reddit.com"` to `allowed_domains`). It returns the rules only, not the sidebar or the wiki: when a rule points to the wiki, ask for a copy-paste of that page.
 - It uses an undocumented Reddit API, whose exact limits are unknown. Blocks come from bursts, so:
   - **no burst**: at least 2 seconds between two calls, at most 10 calls in a row;
   - **at the first sign of a block** (a 429 or 403 error, or several failures in a row): stop every call for at least an hour, say so in one line, and fall back to copy-paste;
   - **no useless call**: never re-read a thread already read in the last hour.
   - The `veille` loop follows these rules with its own pace (set in `profile.md`).
-- It cannot read user profiles, the inbox or anything tied to the account.
+- It cannot read the inbox, a profile's account page (age, karma) or anything tied to the logged-in account.
 - **If it fails**, say so in one line, then fall back to copy-paste: give the person the exact **old.reddit** link to open (Ctrl+A, Ctrl+C, paste). Known pages: inbox replies `https://old.reddit.com/message/comments/`, a profile's comments `https://old.reddit.com/user/<name>/comments/`, a thread `https://old.reddit.com/comments/<id>/`, a sub's rules `https://old.reddit.com/r/<sub>/about/rules`, a search `https://old.reddit.com/r/<sub>/search?q=<words+joined+by+plus>&restrict_sr=on&sort=new`. Never "go to the thread" without a link.
 - Browser automation tools usually block reddit.com: do not try them.
