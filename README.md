@@ -37,14 +37,14 @@ Tu peux aussi le demander avec tes mots (« reprenons », « je veux poster », 
 
 Ensuite viennent, dans cet ordre :
 
-- **l'exploration de chaque niche** (`/niche`) : qui sont tes futurs utilisateurs (avec l'aide de `marketing-advisor`), où ils posent leurs questions, avec quels mots, qui écouter, quels concurrents, quelles précautions, et **comment on écrit dans ces communautés** (les commentaires les plus votés, la façon d'écrire des concurrents) ;
+- **l'exploration de chaque niche** (`/niche`) : qui sont tes futurs utilisateurs (avec l'aide de `marketing-advisor`), où ils posent leurs questions, avec quels mots, qui écouter, quels concurrents (les **concurrents directs** sur ton marché, pas seulement les gros outils, avec un **tableau comparatif** sourcé et daté : couverture, prix, essai, plateformes, et ce que toi seul fais vraiment), quelles précautions, et **comment on écrit dans ces communautés** (les commentaires les plus votés, la façon d'écrire des concurrents) ;
 - **la fiche de voix** (`/voice`) : une voix de base qui ne change jamais, et des **registres** selon le sujet (humour, loisirs, tech, données de la niche, questions générales). L'agent lit tes anciens commentaires, ou explore un ton avec toi si le compte est neuf, et te propose les tons observés dans ta niche comme inspiration, jamais comme copie.
 
 ### 2. Tous les jours
 
 Tape **`/reprenons`** (ou écris simplement « reprenons », « on reprend », « let's resume »). L'agent mène la session :
 
-1. il fait le point (dernière session, ce qui était prévu) ;
+1. il fait le point : d'abord **le travail en retard** noté par `/reddit-stop` (une fiche à mettre à jour après un changement du repo, un nouvel agent ou script à tester, une décision à prendre), qu'il te propose de traiter avant la routine ; puis la dernière session et ce qui était prévu ;
 2. il te demande les nouvelles : karma, messages, posts supprimés, communautés rejointes, nouvelles de tes projets ;
 3. il vérifie que ton compte n'est pas filtré ;
 4. il trie les réponses que tu as reçues et prépare les tiennes ;
@@ -70,7 +70,7 @@ Avant de quitter Claude Code, tape **`/reddit-stop`** (ou écris « on arrête �
 
 1. note dans `journal.md` les commentaires et posts de la session qui n'y sont pas encore ;
 2. arrête la veille si elle tourne ;
-3. réécrit `state.md` : ce que tu attends (réponses, messages, modérateurs), ce qui est prévu, **les sujets en cours** (un brouillon pas fini, une décision à prendre, une question en suspens) et par quoi commencer la prochaine fois ;
+3. réécrit `state.md` : ce que tu attends (réponses, messages, modérateurs), ce qui est prévu, **les sujets en cours** (un brouillon pas fini, une décision à prendre, une question en suspens) et par quoi commencer la prochaine fois, dans cet ordre : le travail en retard, les actions datées qui arrivent, puis la routine ;
 4. te dit en trois lignes ce qui a été sauvé, puis t'invite à taper `/exit`.
 
 Pourquoi c'est important : Claude Code ne se souvient de rien d'une session à l'autre. Tout ce qui n'est pas écrit dans `private/` est perdu. Grâce à `state.md`, le prochain `/reprenons` repart exactement où tu t'étais arrêté : tu n'as pas à te rappeler les sujets en cours, ni à les réexpliquer.
@@ -135,7 +135,7 @@ Règle : on s'inspire, on ne copie jamais. Pas de phrase reprise à quelqu'un, e
 ## Les agents conseillers
 
 - **`reddit-advisor`** connaît les codes de Reddit et les règles de chaque communauté. Pose-lui tes questions (« je peux poster ça dans r/X ? », « pourquoi mon commentaire a été supprimé ? »). L'agent principal le consulte de lui-même avant chaque post, chaque mention d'un projet et chaque premier commentaire dans une communauté nouvelle pour toi.
-- **`marketing-advisor`** porte un regard neuf sur un projet : des personas du plus direct au plus indirect, où les trouver sur Reddit, quels chiffres réels intéresseraient chacun, et les concurrents à vérifier. Il est appelé pendant l'exploration d'une niche, ou quand tu demandes « où trouver d'autres utilisateurs ? ». Il reçoit le projet, jamais tes données personnelles, et ses propositions sont vérifiées sur Reddit avant d'être gardées.
+- **`marketing-advisor`** porte un regard neuf sur un projet : des personas du plus direct au plus indirect, où les trouver sur Reddit, quels chiffres réels intéresseraient chacun, et les concurrents à vérifier, en séparant les concurrents directs (même marché, même région, mêmes fournisseurs) des généraux. Il est appelé pendant l'exploration d'une niche, ou quand tu demandes « où trouver d'autres utilisateurs ? ». Il reçoit le projet, jamais tes données personnelles, et ses propositions sont vérifiées sur Reddit avant d'être gardées.
 
 ## La stratégie
 
@@ -163,6 +163,7 @@ Tout ce qui te concerne est rangé dans le dossier `private/` du repo, **exclu d
 | `profile.md` | Compte, communautés suivies, projets, intérêts, limites, rythme |
 | `voice.md` | Ta fiche de voix |
 | `niches/<niche>.md` | Une fiche par niche de projet |
+| `niches/<niche>-competitors.md` | Le tableau comparatif des concurrents d'un projet, avec les sources et dates de chaque fait |
 | `state.md` | Où tu en es, sujets en cours et par quoi reprendre (réécrit par `/reddit-stop`) |
 | `journal.md` | Chaque commentaire et post, avec son résultat (jamais réécrit) |
 | `watch.md` | Les propositions de la veille |
