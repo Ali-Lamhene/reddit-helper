@@ -1,0 +1,57 @@
+# Niche: <name>
+
+Filled by the `niche` skill, kept in `~/.reddit-helper/niches/<name>.md`. The daily watch reads it.
+
+- Project:
+- Who we look for: (the people who have the problem the project solves)
+- Last explored: YYYY-MM-DD
+
+## Problem phrases
+
+What people type when they have the problem (not the project's topic). Used for Reddit searches.
+
+-
+
+## Subreddits
+
+### Where future users ask their questions
+
+| Sub | Why | Activity | Rules checked |
+| --- | --- | --- | --- |
+
+### Where the project may be mentioned
+
+Dedicated slots only (showcase threads, feedback days…), with the rule that allows it.
+
+| Sub | Slot | Rule | Disclosure needed |
+| --- | --- | --- | --- |
+
+### To avoid
+
+| Sub | Why |
+| --- | --- |
+
+## Recurring questions
+
+The exact words people used, and where. Repeated wording is good site copy; the "where" column tells which places to check weekly.
+
+| Question (their words) | Where (link) | Seen on | Our data or experience that answers it |
+| --- | --- | --- | --- |
+
+## Accounts to watch
+
+Active, listened-to members, and people who asked the question the project answers. Never contacted cold: they point to the right threads.
+
+-
+
+## Competitors
+
+Builders of similar tools. Do not comment in their threads (it gives them reach).
+
+-
+
+## Topic-specific cautions
+
+Legal or reputational limits of the niche (regulated sectors, forbidden wording…).
+
+-

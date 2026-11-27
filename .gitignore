@@ -1,0 +1,12 @@
+# Private data never belongs here (it lives in ~/.reddit-helper/), but guard against copies.
+private/
+.reddit-helper/
+*.local.md
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Images made for posts
+out/
+
+.DS_Store
