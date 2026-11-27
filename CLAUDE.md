@@ -63,6 +63,7 @@ The `marketing-advisor` agent gives a fresh eye on a project: personas from dire
   - a thread: `<py> ~/tools/reddit-reader/scripts/read_post.py "<url>" --depth 6 --limit 0`
   - newest posts of a sub: `<py> ~/tools/reddit-reader/scripts/read_subreddit.py <sub> --sort new --limit 15`
   - search inside a sub: `<py> ~/tools/reddit-reader/scripts/search_subreddit.py <sub> "<query>" --sort new --time month --limit 25`
+  - a sub's rules: `<py> -I scripts/read_rules.py <sub>` (this repo's script: it reuses the reader's anonymous session without changing the reader, and reads `oauth.reddit.com/r/<sub>/about/rules`; add `"oauth.reddit.com"` to `allowed_domains`). It returns the rules only, not the sidebar or the wiki: when a rule points to the wiki, ask for a copy-paste of that page.
 - It uses an undocumented Reddit API, whose exact limits are unknown. Blocks come from bursts, so:
   - **no burst**: at least 2 seconds between two calls, at most 10 calls in a row;
   - **at the first sign of a block** (a 429 or 403 error, or several failures in a row): stop every call for at least an hour, say so in one line, and fall back to copy-paste;

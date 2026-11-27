@@ -152,7 +152,9 @@ L'agent lit les fils, les communautés et les recherches publiques avec `reddit-
 - au premier signe de blocage, tout s'arrête pendant au moins une heure ;
 - il ne voit rien de lié à ton compte (profil, boîte de réception, abonnements).
 
-Pour ces pages-là, ou si l'outil échoue, l'agent te donne un lien **old.reddit** à ouvrir : Ctrl+A, Ctrl+C, puis colle le texte dans Claude Code.
+Les **règles d'une communauté** se lisent avec un petit script du repo, `scripts/read_rules.py`. Il réutilise la connexion anonyme de `reddit-reader` sans le modifier, avec le même rythme. Il ne lit pas le wiki ni la barre latérale : si une règle y renvoie, l'agent te demande un copier-coller.
+
+Pour ce que ces outils ne voient pas (ton compte, un wiki), ou s'ils échouent, l'agent te donne un lien **old.reddit** à ouvrir : Ctrl+A, Ctrl+C, puis colle le texte dans Claude Code.
 
 ## Tes données
 

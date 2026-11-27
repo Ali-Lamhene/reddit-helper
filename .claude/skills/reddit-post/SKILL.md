@@ -9,7 +9,7 @@ A good post brings people to the person instead of the person going to them. Sam
 
 ## 1. Is it allowed, and is it the moment?
 
-- Read the subreddit's rules (`private/subreddits/<sub>.md`, or copy-paste of `https://old.reddit.com/r/<sub>/about/rules`). If the topic does not fit, say so plainly and suggest another sub. A removed post costs more than a delayed one.
+- Read the subreddit's rules (`private/subreddits/<sub>.md`, or `scripts/read_rules.py`, or copy-paste of `https://old.reddit.com/r/<sub>/about/rules` if the script fails). If the topic does not fit, say so plainly and suggest another sub. A removed post costs more than a delayed one.
 - **Always call `reddit-advisor`** with the draft before handing it over.
 - Timing: is the account old enough and does it have karma in this sub? Is the sub active at the planned hour (its audience's time zone)? Has the same topic been posted elsewhere in the last 1 to 2 days?
 

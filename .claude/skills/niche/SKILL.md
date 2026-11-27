@@ -31,7 +31,7 @@ List 5 to 10 phrases people type when they have the problem (e.g. for a budgetin
 - `reddit-reader` only searches inside one sub. For a wider net, a web search such as `site:reddit.com "<phrase>"` can reveal more subs.
 - For each candidate sub, check: size, activity (`read_subreddit.py <sub> --sort new --limit 15`: are fresh posts getting answers?), tone, and whether threads asking the problem appear.
 
-Sort them into the three groups of the niche file: where future users ask, where the project may be mentioned (dedicated slots only, see `private/self-promotion-slots.md`), and to avoid (hostile, spam, off-topic, ruled by competitors). Read `private/subreddits/` first; for each sub kept, get its rules (`reddit-advisor` or copy-paste of `https://old.reddit.com/r/<sub>/about/rules`) and save them in `private/subreddits/<sub>.md` with the date (template `templates/subreddit.md`).
+Sort them into the three groups of the niche file: where future users ask, where the project may be mentioned (dedicated slots only, see `private/self-promotion-slots.md`), and to avoid (hostile, spam, off-topic, ruled by competitors). Read `private/subreddits/` first; for each sub kept, get its rules (`scripts/read_rules.py`, or `reddit-advisor`, or copy-paste of `https://old.reddit.com/r/<sub>/about/rules` if the script fails) and save them in `private/subreddits/<sub>.md` with the date (template `templates/subreddit.md`).
 
 ## 4. Recurring questions
 
