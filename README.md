@@ -4,6 +4,8 @@ Un community manager Reddit qui tourne dans Claude Code. Il t'aide à faire vivr
 
 C'est toujours toi qui postes. L'agent prépare les commentaires et les posts, te conseille, te prévient quand une idée est risquée, et garde l'historique pour toi : tu n'as rien à retenir.
 
+Ce n'est pas un projet de code : rien à compiler ni à déployer. Tout se passe en parlant à Claude Code dans ce dossier.
+
 ## Installation
 
 1. Installe [Claude Code](https://claude.com/claude-code).
@@ -14,19 +16,106 @@ C'est toujours toi qui postes. L'agent prépare les commentaires et les posts, t
    Il installe [reddit-reader](https://github.com/aebrer/reddit-reader) (licence MIT) dans `~/tools/reddit-reader`, à la version vérifiée. Il faut Python 3.10 ou plus.
 3. Ouvre Claude Code dans ce dossier et écris : `init-reddit`.
 
-## Au quotidien
+## Le parcours
 
-Ouvre Claude Code dans ce dossier et écris **« reprenons »**. L'agent fait le point avec toi (karma, messages, nouvelles de tes projets), vérifie que ton compte va bien, puis te propose les réponses et les commentaires du jour, un par un.
+### 1. La configuration (une fois)
+
+`init-reddit` te pose une question à la fois :
+
+- **ton compte** : existant ou nouveau, karma, et la liste des communautés que tu suis déjà (pour ne jamais te les proposer comme nouvelles) ;
+- **tes projets** : pour chacun, ce qu'il fait et pour qui, son stade, ce qu'on peut en dire honnêtement, et surtout **les données réelles** que tu as ou peux mesurer (sur Reddit, répondre à une vraie question avec de vrais chiffres marche bien mieux qu'une présentation) ;
+- **tes centres d'intérêt** hors projets : ils font ton karma et montrent qu'il y a une vraie personne derrière le compte ;
+- **tes limites** : ce qui ne doit jamais être dit (où tu vis, ton nom, ton employeur…) ;
+- **ton rythme** : commentaires par jour, jours, budget de promotion ;
+- un test du lecteur Reddit.
+
+Ensuite viennent :
+
+- **la fiche de voix** (`voice`) : l'agent lit tes anciens commentaires (ou explore un ton avec toi si le compte est neuf) pour que ses brouillons sonnent comme toi ;
+- **l'exploration de chaque niche** (`niche`) : qui sont tes futurs utilisateurs, où ils posent leurs questions, avec quels mots, qui écouter, quels concurrents, quelles précautions.
+
+### 2. Tous les jours
+
+Écris **« reprenons »** (ou « on reprend », « let's resume »). L'agent mène la session :
+
+1. il fait le point (dernière session, ce qui était prévu) ;
+2. il te demande les nouvelles : karma, messages, posts supprimés, communautés rejointes, nouvelles de tes projets ;
+3. il vérifie que ton compte n'est pas filtré ;
+4. il trie les réponses que tu as reçues et prépare les tiennes ;
+5. il surveille ta niche et te propose des fils récents où tes données répondent à une vraie question ;
+6. il te propose des commentaires « karma » dans tes centres d'intérêt, jusqu'à ton objectif du jour ;
+7. il te rappelle ce qui est prévu, puis met à jour ton journal et ton état.
+
+### 3. La veille pendant la journée (facultatif)
+
+```
+/loop 30m /veille
+```
+
+Toutes les 30 minutes (ou au rythme que tu choisis), l'agent lit quelques communautés : les rapides en tri « rising », les lentes à tour de rôle, et ta niche à chaque passage. Il garde seulement les fils récents, peu commentés, où tu as quelque chose de vrai à dire, les note dans `private/watch.md` et te prévient. Il ne rédige rien sans toi. La veille tourne tant que la session Claude Code reste ouverte ; arrête-la quand tu veux.
+
+## Les skills
+
+| Skill | Quand | Ce qu'il fait |
+| --- | --- | --- |
+| `init-reddit` | Première fois | Configure ton compte, tes projets, tes intérêts, tes limites et ton rythme |
+| `new-project` | « nouveau projet » | Ajoute un projet (faits, données réelles, limites, nom de niche), puis lance `niche` |
+| `voice` | Après l'init, ou quand un brouillon ne sonne pas comme toi | Construit et met à jour ta fiche de voix ; apprend de chaque brouillon modifié ou refusé |
+| `niche` | Pour chaque projet, puis environ une fois par mois | Personas, phrases du problème, communautés, questions qui reviennent, comptes à suivre, concurrents, précautions |
+| `reprenons` | Tous les jours | La session quotidienne complète |
+| `veille` | Pendant la journée, avec `/loop` | Repère les fils frais à commenter |
+| `reddit-comments` | Quand tu colles ta boîte de réception ou un fil | Trie les réponses et prépare tes commentaires |
+| `reddit-post` | Quand tu veux poster | Vérifie que le sujet est permis, choisit la communauté et le moment, prépare titre, texte et image |
+| `account-health` | À chaque session (léger), chaque semaine (complet) | Vérifie que ton compte n'est pas filtré ou en shadowban |
+
+## Les agents conseillers
+
+- **`reddit-advisor`** connaît les codes de Reddit et les règles de chaque communauté. Pose-lui tes questions (« je peux poster ça dans r/X ? », « pourquoi mon commentaire a été supprimé ? »). L'agent principal le consulte de lui-même avant chaque post, chaque mention d'un projet et chaque premier commentaire dans une communauté nouvelle pour toi.
+- **`marketing-advisor`** porte un regard neuf sur un projet : des personas du plus direct au plus indirect, où les trouver sur Reddit, et quels chiffres réels intéresseraient chacun. Il est appelé pendant l'exploration d'une niche, ou quand tu demandes « où trouver d'autres utilisateurs ? ». Il reçoit le projet, jamais tes données personnelles, et ses propositions sont vérifiées sur Reddit avant d'être gardées.
+
+## La stratégie
+
+- **La plupart de ton activité ne sert aucun projet** : participation sincère dans tes centres d'intérêt et les grandes communautés générales. C'est ce qui rend ton profil crédible.
+- **Jamais de promotion directe.** Dans chaque communauté, tu apportes des chiffres ou des infos qui intéressent ce public pour eux-mêmes, assez rares pour qu'on te demande d'où ils viennent. Alors seulement, tu dis franchement que c'est ton outil.
+- **Les chemins indirects comptent** : tes futurs utilisateurs se retrouvent aussi autour des outils qu'ils utilisent, de leur région, de leur loisir. L'agent vérifie le ton de chaque communauté avant d'y aller : certaines rejettent le sujet, même si leur public est le bon.
+- **Pas de message privé à froid.** Un message privé seulement à quelqu'un qui l'a proposé sur ce sujet, ou qui demande d'où viennent tes chiffres.
+
+## Lire Reddit
+
+L'agent lit les fils, les communautés et les recherches publiques avec `reddit-reader`. Cet outil utilise une API Reddit non officielle, donc :
+
+- pas de rafale : au moins 2 secondes entre deux appels, au plus 10 à la suite ;
+- au premier signe de blocage, tout s'arrête pendant au moins une heure ;
+- il ne voit rien de lié à ton compte (profil, boîte de réception, abonnements).
+
+Pour ces pages-là, ou si l'outil échoue, l'agent te donne un lien **old.reddit** à ouvrir : Ctrl+A, Ctrl+C, puis colle le texte dans Claude Code.
 
 ## Tes données
 
-Tout ce qui te concerne (compte, ton, projets, historique) est rangé dans le dossier `private/` du repo, **exclu de Git** par le `.gitignore`. Git l'ignore, donc rien de personnel n'est jamais commité ni partagé (sauf en forçant avec `git add -f`, à ne jamais faire sur ce dossier).
+Tout ce qui te concerne est rangé dans le dossier `private/` du repo, **exclu de Git** par le `.gitignore`. Rien de personnel n'est jamais commité ni partagé (sauf en forçant avec `git add -f`, à ne jamais faire sur ce dossier).
 
-Ce qui est partagé entre nous : les skills, l'agent conseiller et la base des sous-forums (`knowledge/subreddits/`). Quand l'agent apprend les règles d'un sous-forum, il les ajoute à cette base : propose-les en commit pour que les autres en profitent.
+| Fichier | Contenu |
+| --- | --- |
+| `profile.md` | Compte, communautés suivies, projets, intérêts, limites, rythme |
+| `voice.md` | Ta fiche de voix |
+| `niches/<niche>.md` | Une fiche par niche de projet |
+| `state.md` | Où tu en es (réécrit à la fin de chaque session) |
+| `journal.md` | Chaque commentaire et post, avec son résultat (jamais réécrit) |
+| `watch.md` | Les propositions de la veille |
+| `subreddits/<sub>.md` | Tes notes privées sur une communauté |
+
+Ce qui est partagé entre nous : les skills (`.claude/skills/`), les agents (`.claude/agents/`), les modèles de fichiers (`templates/`), les codes de Reddit (`knowledge/reddit-codes.md`) et la base des communautés (`knowledge/subreddits/`). Quand l'agent apprend les règles d'une communauté ou observe ce qui y marche, il l'ajoute à cette base, sans rien sur toi : propose-le en commit pour que les autres en profitent.
 
 ## Les règles du jeu
 
-- Tu postes toi-même. L'agent ne publie jamais rien.
-- Rien d'inventé : l'agent n'écrit que ce que tu as vraiment fait ou pensé.
-- **Jamais de votes entre nous** : s'upvoter entre amis, c'est de la manipulation de votes, et Reddit bannit les comptes pour ça.
-- Pas de lien ni de nom de projet dans les commentaires, sauf si quelqu'un le demande ou si le sous-forum le permet.
+Elles s'appliquent partout et personne ne peut les désactiver :
+
+1. **Tu postes toi-même.** L'agent ne publie, ne vote, n'envoie de message et ne se connecte jamais sur Reddit.
+2. **Rien d'inventé** : seulement ce que tu as vraiment fait, pensé ou mesuré. Sur un sujet personnel, l'agent te demande ton avis avant d'écrire.
+3. **Pas de faux client** : jamais parler de ton projet comme si tu l'avais découvert.
+4. **Affiliation déclarée** quand un projet est mentionné, et jamais cachée si on te la demande.
+5. **Jamais de votes ni de commentaires entre nous** : s'upvoter entre amis, c'est de la manipulation de votes, et Reddit bannit les comptes pour ça.
+6. **Pas de lien ni de nom de projet** dans les commentaires, sauf si quelqu'un le demande ou si la communauté le permet.
+7. **Répondre à ceux qui ont demandé**, jamais de message à froid.
+8. **Budget de promotion** : avant chaque mention d'un projet, l'agent compte les mentions des 7 derniers jours et te prévient si ton profil commence à ressembler à une campagne.
+9. **Avertissement avant tout risque** (règle enfreinte, comportement spammy, sujet sensible) : l'agent dit pourquoi, et c'est toi qui décides.
