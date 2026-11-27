@@ -13,7 +13,28 @@ In three or four lines: what reddit-helper does (prepares, advises, keeps the hi
 
 If `private/profile.md` exists, ask whether to redo the setup or only update one part.
 
-## 1. The account
+## 1. Reading Reddit
+
+The agent reads public Reddit pages with `reddit-reader`. Check it first, so the rest of the setup can use it.
+
+1. **Detect the system** with `uname -s` (`MINGW*`, `MSYS*` or `CYGWIN*` = Windows, `Darwin` = macOS, else Linux). The interpreter is `~/tools/reddit-reader/.venv/Scripts/python.exe` on Windows, `~/tools/reddit-reader/.venv/bin/python` elsewhere.
+2. **Already installed?** If the interpreter exists, run `<py> ~/tools/reddit-reader/scripts/read_subreddit.py AskReddit --sort new --limit 1`. If it works, say in one line that `reddit-reader` is already there and working, and go on to step 2.
+3. **Missing**: explain in a few lines what will be installed and ask permission before anything:
+   - `reddit-reader` (github.com/aebrer/reddit-reader, MIT licence), at a fixed version reviewed for this repo (commit 271feef), in `~/tools/reddit-reader`;
+   - its Python environment and one library (`curl_cffi`), downloaded from the internet (GitHub and PyPI);
+   - nothing is sent about the person; it only reads public Reddit pages.
+4. **With permission**, run `./scripts/install-reddit-reader.sh`. Read its last line and exit code:
+   - `READY` (0): say it works and go on;
+   - `MISSING: git` (2) or `MISSING: Python 3.10 or newer` (3): say what is missing, propose the install command for their system, and ask permission before running it:
+     - Windows: `winget install --id Git.Git -e` / `winget install --id Python.Python.3.12 -e` (then reopen Claude Code so the new tools are found);
+     - macOS: `xcode-select --install` for git; `brew install python@3.12` if Homebrew is there, otherwise the installer from python.org;
+     - Debian/Ubuntu: `sudo apt install git python3 python3-venv`; Fedora: `sudo dnf install git python3`. A command needing `sudo` asks for their password: have them run it themselves with `! <command>`.
+     Then run the install script again.
+   - `FAILED` (4): quote the line, try to fix the cause with them (e.g. `python3-venv` missing on Debian/Ubuntu), or fall back to copy-paste;
+   - exit 5, or a sandbox that blocks writing to `~/tools` or the network: say so, and offer to let them run it themselves with `! ./scripts/install-reddit-reader.sh`.
+5. **Refused or still failing**: say the agent will work by copy-paste and show how (old.reddit link, Ctrl+A, Ctrl+C, paste). The setup goes on either way.
+
+## 2. The account
 
 - Existing or new?
 - **Existing**: username, roughly when it was created, active or dormant, current karma (post and comment). Note it for the `voice` skill, which will read past comments.
@@ -21,31 +42,27 @@ If `private/profile.md` exists, ask whether to redo the setup or only update one
 - One account only: warn that running several accounts that interact is forbidden (sockpuppets).
 - **Existing account, communities already followed**: ask them to paste `https://old.reddit.com/subreddits/mine/` (Ctrl+A, Ctrl+C). Store the list in `profile.md`, split into "close to a project" and "other". The agent never proposes a followed community as a new one.
 
-## 2. The projects
+## 3. The projects
 
 For each project to make known, one at a time, follow steps 1 to 6 of the `new-project` skill (what and for whom, stage, honest facts, real data, limits specific to the project, niche name). Keep the answers for the summary: `profile.md` is written at the end of the setup, not by `new-project` here.
 
 Ask whether there is another project; stop when they say no. A project added later goes through `new-project` alone.
 
-## 3. Interests outside the projects
+## 4. Interests outside the projects
 
 What they really follow and could talk about every day (sport, games, tech, hobbies, big general subs). These communities build karma and make the profile a real person's. Never suggest interests they did not name.
 
-## 4. Personal limits
+## 5. Personal limits
 
 What they never want said or visible: where they live, their job, their name, a topic. Explain that the agent will never volunteer those, and that not volunteering them is not dishonest.
 
-## 5. Pace
+## 6. Pace
 
 - How many comments a day they aim for (suggest 3 to 5 to start; more once it is a habit);
 - how much time per session;
 - which days.
 
 Set the promotion budget (default: at most 2 project mentions over 7 days, all niches together) and explain it in one line: a profile that mentions its projects too often reads as an ad.
-
-## 6. Reading Reddit
-
-Check that `reddit-reader` works: run `~/tools/reddit-reader/.venv/bin/python ~/tools/reddit-reader/scripts/read_subreddit.py AskReddit --sort new --limit 1`. If it is missing, offer `./scripts/install-reddit-reader.sh`. If it fails, say the agent will work by copy-paste and show how (old.reddit link, Ctrl+A, Ctrl+C, paste).
 
 ## Summary and writing
 

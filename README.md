@@ -9,12 +9,12 @@ Ce n'est pas un projet de code : rien à compiler ni à déployer. Tout se passe
 ## Installation
 
 1. Installe [Claude Code](https://claude.com/claude-code).
-2. Clone ce repo, puis installe le lecteur Reddit :
-   ```bash
-   ./scripts/install-reddit-reader.sh
-   ```
-   Il installe [reddit-reader](https://github.com/aebrer/reddit-reader) (licence MIT) dans `~/tools/reddit-reader`, à la version vérifiée. Il faut Python 3.10 ou plus.
+2. Clone ce repo.
 3. Ouvre Claude Code dans ce dossier et tape : `/init-reddit` (avec la barre oblique au début).
+
+C'est tout. La première étape de `/init-reddit` vérifie le lecteur Reddit, [reddit-reader](https://github.com/aebrer/reddit-reader) (licence MIT). S'il est déjà là, l'agent te le dit et passe à la suite. Sinon, il t'explique ce qu'il va installer et **te demande la permission** : l'outil dans `~/tools/reddit-reader`, à la version vérifiée pour ce repo, adapté à ton système (Linux, macOS ou Windows). S'il manque quelque chose (Git, Python 3.10 ou plus), il te propose la commande d'installation pour ton système, toujours avec ta permission.
+
+Tu peux aussi l'installer toi-même : `./scripts/install-reddit-reader.sh` (sous Windows, dans Git Bash).
 
 ## Lancer un skill
 

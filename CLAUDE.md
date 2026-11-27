@@ -57,10 +57,11 @@ The `marketing-advisor` agent gives a fresh eye on a project: personas from dire
 
 ## Reading Reddit
 
-- Public content (threads, subreddit listings, searches inside a subreddit) is read with `reddit-reader`, installed with `scripts/install-reddit-reader.sh` at `~/tools/reddit-reader` (aebrer/reddit-reader, MIT, pinned to commit 271feef, reviewed 2026-11-26; never update it without reviewing the new code). Pass `allowed_domains: ["www.reddit.com", "gql-fed.reddit.com"]` to Bash when the sandbox asks for it:
-  - a thread: `~/tools/reddit-reader/.venv/bin/python ~/tools/reddit-reader/scripts/read_post.py "<url>" --depth 6 --limit 0`
-  - newest posts of a sub: `~/tools/reddit-reader/.venv/bin/python ~/tools/reddit-reader/scripts/read_subreddit.py <sub> --sort new --limit 15`
-  - search inside a sub: `~/tools/reddit-reader/.venv/bin/python ~/tools/reddit-reader/scripts/search_subreddit.py <sub> "<query>" --sort new --time month --limit 25`
+- Public content (threads, subreddit listings, searches inside a subreddit) is read with `reddit-reader`, installed by `init-reddit` (or `scripts/install-reddit-reader.sh`) at `~/tools/reddit-reader` (aebrer/reddit-reader, MIT, pinned to commit 271feef, reviewed 2026-11-26; never update it without reviewing the new code). Pass `allowed_domains: ["www.reddit.com", "gql-fed.reddit.com"]` to Bash when the sandbox asks for it.
+- `<py>` below is the reader's interpreter: `~/tools/reddit-reader/.venv/bin/python` on Linux and macOS, `~/tools/reddit-reader/.venv/Scripts/python.exe` on Windows.
+  - a thread: `<py> ~/tools/reddit-reader/scripts/read_post.py "<url>" --depth 6 --limit 0`
+  - newest posts of a sub: `<py> ~/tools/reddit-reader/scripts/read_subreddit.py <sub> --sort new --limit 15`
+  - search inside a sub: `<py> ~/tools/reddit-reader/scripts/search_subreddit.py <sub> "<query>" --sort new --time month --limit 25`
 - It uses an undocumented Reddit API, whose exact limits are unknown. Blocks come from bursts, so:
   - **no burst**: at least 2 seconds between two calls, at most 10 calls in a row;
   - **at the first sign of a block** (a 429 or 403 error, or several failures in a row): stop every call for at least an hour, say so in one line, and fall back to copy-paste;
