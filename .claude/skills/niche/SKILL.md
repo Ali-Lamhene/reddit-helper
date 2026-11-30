@@ -18,7 +18,7 @@ Then the personas, from the most direct to the most indirect, and the paths to r
 - Indirect paths are often the most direct: the people targeted also gather around the tools they use, their place, their hobby (e.g. the users of a local service in the communities of their city, or the players of a game in the communities of its streamers).
 - Every path is checked in step 3 (tone and rules) before it is kept. A community whose rules or members reject the topic is not dropped for that alone: if an allowed angle (method, data, dev, curiosity) helps indirectly, it goes to "Credibility only" with that angle; "To avoid" is only for communities where nothing allowed serves.
 
-The strategy is the same everywhere: never direct promotion. In each community, share figures or information that interest that audience for their own sake, rare enough that people ask where they come from; then say honestly that it is the person's tool.
+The strategy is the same everywhere: never direct promotion. In each community, answer the problem people bring with something that helps them for its own sake: figures or information rare enough that people ask where they come from, first-hand experience, or a free resource that solves the problem where the community welcomes it. Figures are one way, not the rule. Say honestly that it is the person's tool.
 
 ## 2. Problem phrases
 

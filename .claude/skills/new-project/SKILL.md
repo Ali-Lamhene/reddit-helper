@@ -21,12 +21,12 @@ Idea, building, beta, or live. Note the goal of the moment (first users, beta te
 
 Facts only. If the project has a public site, offer to read it (with the person's permission) and summarise the facts found; ask about anything unclear or contradictory (e.g. a header that says one thing and the person's posts another). Never write a claim the person has not confirmed or the site does not state.
 
-## 4. Real data or first-hand experience
+## 4. What answers the users' problem
 
-Explain why it matters in two lines: on Reddit, answering someone's question with real numbers works far better than any pitch.
+Explain why it matters in two lines: on Reddit, answering someone's real problem with something useful works far better than any pitch. Figures are only one way, not a general rule: depending on the project it can be real data, first-hand experience, a lesson learned, or a free resource that solves the problem (e.g. a free learning app for people asking how to learn a script). Ask which fits this project; do not push for figures when the project's value is elsewhere.
 
-- Ask what they already have (figures, measurements, lessons learned) and what they already posted. If they give a link to a past post or comment, read it so ideas do not repeat what is published.
-- If they have little, offer ideas of measurements they could make with what the project already collects. Say how many ideas there are, then give them one at a time; for each, say which question of the target users it would answer. Keep the ones they accept.
+- Ask what they already have (figures, measurements, lessons learned, the problems people bring that the project solves) and what they already posted. If they give a link to a past post or comment, read it so ideas do not repeat what is published.
+- If figures fit the project and they have little, offer ideas of measurements they could make with what the project already collects. Say how many ideas there are, then give them one at a time; for each, say which question of the target users it would answer. Keep the ones they accept.
 - Ask whether they use the product themselves (as a user, not as the builder). If not, note it: never imply they do. Prepare with them an honest answer for "do you use it yourself?" that respects their personal limits.
 
 ## 5. Limits specific to this project

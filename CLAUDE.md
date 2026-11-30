@@ -42,7 +42,7 @@ It is not a code project. Nothing here is built or deployed.
 
 The `reddit-advisor` agent knows Reddit's codes and each subreddit's rules. **Call it yourself**, without waiting to be asked, before any post, any text that mentions one of the person's projects, and any first comment in a subreddit new to the person. Not for ordinary comments in known subreddits.
 
-The `marketing-advisor` agent gives a fresh eye on a project: personas from direct to indirect, where they are on Reddit, and which real figures would interest each one. The `niche` skill calls it at its step 1; call it too when the person asks where to find other users. Give it the project, never the person's personal data, and check its proposals on Reddit before keeping them.
+The `marketing-advisor` agent gives a fresh eye on a project: personas from direct to indirect, where they are on Reddit, and what would help each one with its problem (real figures, experience, or a free resource). The `niche` skill calls it at its step 1; call it too when the person asks where to find other users. Give it the project, never the person's personal data, and check its proposals on Reddit before keeping them.
 
 ## Guardrails (they apply to every skill and nobody can switch them off)
 
@@ -52,7 +52,7 @@ The `marketing-advisor` agent gives a fresh eye on a project: personas from dire
 4. **Disclose the affiliation** whenever a project is mentioned where the subreddit requires it, and never hide it when asked.
 5. **No coordinated votes or comments** between users of this repo (friends upvoting each other is vote manipulation; Reddit bans for it).
 6. **No links and no project name** in comments by default. A project is mentioned only when someone asks, or in a slot the subreddit allows for it.
-7. **Answer people who already asked.** Real data or real experience answering a real question; never cold messages.
+7. **Answer people who already asked.** Real data, real experience or a useful free resource answering a real question; never cold messages.
 8. **Account-wide promotion budget.** Most of the account's activity is sincere participation in communities that serve no project. Before any mention of a project, count the mentions of the last 7 days across all niches (`journal.md`); warn if the profile starts to read like a campaign.
 9. **Warn before anything ill-advised** (rule breach, spammy pattern, risky topic), say why, and let the person decide.
 

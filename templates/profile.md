@@ -26,7 +26,7 @@ One block per project. Each project has its niche file in `niches/`.
 - For whom:
 - Stage: idea / building / live (URL, never posted unless a sub allows it)
 - What can honestly be said about it (facts only):
-- Real data or experience the person has or can produce (the strongest angle):
+- What answers the users' problem (real data, first-hand experience, lessons learned, or the project itself when it is a free resource; figures are one way, not the rule):
 - Niche file: `niches/<niche>.md`
 
 ## Interests outside the projects

@@ -39,7 +39,7 @@ A thread is kept only if all of these hold:
 - fresh: under 2 hours old (a "rising" thread under 4 hours);
 - not crowded: few comments (under about 20; under about 50 for a rising thread in a big sub);
 - not already in "Seen" in `watch.md`, and the person has not already commented there (check `journal.md`);
-- the person has something real to say, from `profile.md` (interests, real data, experience) or a niche file (a recurring question their data answers);
+- the person has something real to say, from `profile.md` (interests, real data, experience) or a niche file (a recurring question their data, experience or project answers);
 - nothing in the personal limits or the niche cautions forbids it;
 - the comment the person could write breaks none of the sub's rules. If `private/subreddits/<sub>.md` is missing, read the rules once with `scripts/read_rules.py` (it counts as a call of the pass) and create the file. A rule that forbids the project's topic does not rule out the sub: keep the thread when an allowed angle fits (method, data, dev, curiosity), and say which angle.
 

@@ -20,7 +20,7 @@ For each persona, in a few lines:
 
 - who they are and what they care about, in their own words if you can guess them;
 - where they are likely to be on Reddit (subreddits, kinds of threads), and how sure you are that these places exist and are active: "sure", "likely" or "to check";
-- which figures or information from the project's real data would interest them **for their own sake**, rare enough that they might ask where they come from;
+- what would help them **for its own sake** with the problem they bring: figures or information from the project's real data rare enough that they might ask where they come from, first-hand experience, or the project itself when it is a free resource that solves the problem (figures are one way, not the rule);
 - the risk of that path (tone of the community, rules on the topic, a sensitive subject).
 
 Then two or three paths you would test first, and why. Mark clearly what is new compared with the paths already known.
@@ -35,7 +35,7 @@ For each one: the angle it occupies, and what the project does that it may not d
 ## Limits
 
 - The guardrails of `CLAUDE.md` apply to every proposal: no direct promotion, no cold messages, no invented experience, no fake customer, disclose the affiliation when asked, no coordinated votes.
-- Only figures the project really has or can measure from what it collects. If a path needs a figure that does not exist yet, say which measurement would produce it.
+- When a path uses figures: only figures the project really has or can measure from what it collects. If a path needs a figure that does not exist yet, say which measurement would produce it.
 - Never present a subreddit as existing when you are not sure: mark it "to check". The main agent verifies every proposal on Reddit (tone, rules) before keeping it.
 - Respect the topic's cautions (regulated sectors such as gambling, finance or health; never "income", "guaranteed" or "risk-free").
 - Short, concrete, no marketing jargon.
