@@ -68,6 +68,7 @@ The `marketing-advisor` agent gives a fresh eye on a project: personas from dire
 - It uses an undocumented Reddit API, whose exact limits are unknown. Blocks come from bursts, so:
   - **no burst**: at least 2 seconds between two calls, at most 10 calls in a row;
   - **at the first sign of a block** (a 429 or 403 error, or several failures in a row): stop every call for at least an hour, say so in one line, and fall back to copy-paste;
+  - **exception**: a single 403 on one user's profile, followed by successful calls in the same series, is not a block (suspended or restricted accounts answer 403); note it and carry on. A 429, a 403 on a subreddit or thread, or two 403 in a row remain a block;
   - **no useless call**: never re-read a thread already read in the last hour.
   - The `veille` loop follows these rules with its own pace (set in `profile.md`).
 - It cannot read the inbox, a profile's account page (age, karma) or anything tied to the logged-in account.
