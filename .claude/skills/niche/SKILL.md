@@ -31,6 +31,36 @@ List 5 to 10 phrases people type when they have the problem (e.g. for a budgetin
 - `reddit-reader` only searches inside one sub. For a wider net, a web search such as `site:reddit.com "<phrase>"` can reveal more subs.
 - For each candidate sub, check: size, activity (`read_subreddit.py <sub> --sort new --limit 15`: are fresh posts getting answers?), tone, and whether threads asking the problem appear.
 
+## 3b. Find the people, then where else they go
+
+Searching by topic finds where people talk about the topic, not where the future users spend their time. Start from people instead (method tested 2026-11-30 on a regional niche: it found the communities no topic search had shown, and showed who the persona really is).
+
+1. **Seeds**: people with a real history who have the problem: authors and commenters of the threads found in steps 2 and 3, especially those who name something specific to the target (a local brand, a regional provider, a place). Throwaway accounts are bad seeds: an account active in a single thread, or an empty profile, gives nothing (referral and giveaway threads are full of them).
+2. **Widen the seeds**: several searches inside the main sub on words specific to the target (region, local brands, providers), over all time; read the threads and keep the authors, and the commenters whose words match the target. For a brand or provider that only exists in the target region, a site-wide search finds every sub where the target talks: `reddit-reader` cannot search r/all, so ask the person to paste `https://old.reddit.com/search?q=<words+joined+by+plus>&sort=new&t=year`.
+3. **Read their public activity**: `scripts/read_profile.py <name> --limit 100` for 10 to 25 of them, and count which subs come back in several profiles. A sub shared by several seeds is a real place of the persona; a sub seen once is only a lead. `scripts/find_people.py` runs steps 2 and 3 with the right pace.
+4. **Read what it says about the persona**: their other subs show who they are (students, workers of a trade, hobbyists, side-income seekers…), which often differs from the topic. Write it in the niche file: it changes the angle of every post (talk to their real motive).
+5. **Never contact them cold.** The list shows where to go and whom to watch; the best ones go to "Accounts to watch", with what they asked and whether they invited contact.
+6. Keep the raw lists (names, evidence, counts) in `private/` only, never in the repo.
+
+Pace: the whole method is 30 to 50 calls, in series of 10 with a pause of a couple of minutes between series, 3 seconds between calls, and the stop rules of `CLAUDE.md`.
+
+## 3c. For every sub kept: who is there, and is there a path to the project?
+
+For each candidate sub, collect before choosing:
+
+- **Who is there**: users (people with the problem), builders (feedback only), or curious people (credibility). Posting among builders or statisticians brings feedback, rarely users.
+- **How much the persona is there**: threads per month where the persona states the problem in their own words, and how many come from the target region or market. Size matters less than this.
+- **The path to the project**: where a mention or a link is allowed (a dedicated thread, mods' approval, no rule, the profile) and how such posts were received there (search "I built", "beta testers", "looking for", "free tool"). With no path anywhere, the niche is "closed on Reddit": say it early, and plan channels outside Reddit (forums, Discords, review sites, newsletters, local press) instead of waiting.
+
+Without any path to the project, useful answers and data posts bring credibility and karma, but no visits: zero visits is then the expected result, not a content failure.
+
+## 3d. Measure, and a stop rule
+
+- Before the first post that can bring visitors, check what the project measures: analytics on the site, a "how did you hear about us" question at sign-up, a tagged link or a code per channel where links are allowed. Note in the niche file what exists.
+- Agree with the person on a stop rule per channel, e.g. 3 posts or 2 weeks without a measured visit or sign-up: then change channel or angle.
+
+## 3e. Sort the subs
+
 Sort them into the four groups of the niche file: where future users ask, credibility only (the topic is not welcome but an allowed angle helps), where the project may be mentioned (dedicated slots only, see `private/self-promotion-slots.md`), and to avoid (nothing allowed serves: dead, spam, ruled by competitors, hostile to every angle). Read `private/subreddits/` first; for each sub kept, get its rules (`scripts/read_rules.py`, or `reddit-advisor`, or copy-paste of `https://old.reddit.com/r/<sub>/about/rules` if the script fails) and save them in `private/subreddits/<sub>.md` with the date (template `templates/subreddit.md`).
 
 ## 4. Recurring questions

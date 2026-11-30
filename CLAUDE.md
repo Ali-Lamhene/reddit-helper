@@ -64,6 +64,7 @@ The `marketing-advisor` agent gives a fresh eye on a project: personas from dire
   - newest posts of a sub: `<py> ~/tools/reddit-reader/scripts/read_subreddit.py <sub> --sort new --limit 15`
   - search inside a sub: `<py> ~/tools/reddit-reader/scripts/search_subreddit.py <sub> "<query>" --sort new --time month --limit 25`
   - a user's public posts and comments, as a logged-out stranger sees them: `<py> -I scripts/read_profile.py <name> --limit 100` (this repo's script, same method as `read_rules.py` below, reads `oauth.reddit.com/user/<name>/overview`; add `"oauth.reddit.com"` to `allowed_domains`). The account page (`/about`: age, exact karma) is refused to anonymous sessions: karma still comes from the person.
+  - the people of a niche and where else they post (niche skill, step 3b): `<py> -I scripts/find_people.py <sub> --query "<word>" --match "<regex>" --skip <own name>` (30 to 50 calls with its own pauses; results in `private/data/`; add `"oauth.reddit.com"` to `allowed_domains`)
   - a sub's rules: `<py> -I scripts/read_rules.py <sub>` (this repo's script: it reuses the reader's anonymous session without changing the reader, and reads `oauth.reddit.com/r/<sub>/about/rules`; add `"oauth.reddit.com"` to `allowed_domains`). It returns the rules only, not the sidebar or the wiki: when a rule points to the wiki, ask for a copy-paste of that page.
 - It uses an undocumented Reddit API, whose exact limits are unknown. Blocks come from bursts, so:
   - **no burst**: at least 2 seconds between two calls, at most 10 calls in a row;
