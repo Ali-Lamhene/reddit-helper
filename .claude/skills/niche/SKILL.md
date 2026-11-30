@@ -20,9 +20,18 @@ Then the personas, from the most direct to the most indirect, and the paths to r
 
 The strategy is the same everywhere: never direct promotion. In each community, answer the problem people bring with something that helps them for its own sake: figures or information rare enough that people ask where they come from, first-hand experience, or a free resource that solves the problem where the community welcomes it. Figures are one way, not the rule. Say honestly that it is the person's tool.
 
+## 1b. Do not trust keyword searches alone
+
+Searching with our own words finds only the people who talk like us, and only those who ask the question outright. Most future users never write "I'm looking for a tool": they are in the community and talk about something else. **No search result does not mean no target.** Four corrections, used in every exploration:
+
+1. **Read before searching.** Open the community subs without any query: newest posts and top of the year (`read_subreddit.py <sub> --sort new --limit 15`, then `--sort top`). Note what people really talk about and the words they use; build the problem phrases of step 2 from these words, not from ours.
+2. **Look for the latent need, not only the explicit question.** Threads where the persona shows the need without asking for a tool (pride in a heritage, a photo of something the project helps with, a related frustration, a neighbouring topic such as bonuses and promos for a betting tool) are entry points: take part sincerely; the project comes only if someone asks.
+3. **Measure the target by presence, not by matching threads.** An active community of the persona is a target even if nobody asked the question this year. There, do not wait for the question: create the occasion with a post where the rules allow it (a free resource asking for feedback, a question post).
+4. **Let people give their words.** A question post ("how did you learn X? what blocked you?"), the people-first method of step 3b, and the reviews of competing tools (store reviews, comments under competitors' posts) give the real vocabulary and the real obstacles.
+
 ## 2. Problem phrases
 
-List 5 to 10 phrases people type when they have the problem (e.g. for a budgeting app: "how do i stop overspending", "split bills with roommates", "track expenses without a spreadsheet"). Ask the person to add theirs.
+List 5 to 10 phrases people type when they have the problem, built from the words read in step 1b (e.g. for a budgeting app: "how do i stop overspending", "split bills with roommates", "track expenses without a spreadsheet"). Ask the person to add theirs.
 
 ## 3. Find the subreddits
 
