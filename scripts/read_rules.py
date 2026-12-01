@@ -7,8 +7,8 @@ https://oauth.reddit.com/r/<sub>/about/rules
 Usage, with reddit-reader's interpreter:
     <py> -I scripts/read_rules.py <sub> [--reader ~/tools/reddit-reader]
 
-Same pace as reddit-reader: at least 2 seconds between calls, at most 10 in a
-row, stop for an hour at the first 403 or 429.
+Pace and stop rules: see "Reading Reddit" in CLAUDE.md (3 seconds between calls,
+stop for an hour at a 429 or at a second 403 in a row).
 """
 
 from __future__ import annotations

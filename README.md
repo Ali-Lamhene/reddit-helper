@@ -124,7 +124,8 @@ Règle : on s'inspire, on ne copie jamais. Pas de phrase reprise à quelqu'un, e
 | `/init-reddit` | Première fois | Configure ton compte, tes projets, tes intérêts, tes limites et ton rythme |
 | `/new-project` | Quand tu lances un nouveau projet | Ajoute un projet (faits, données réelles, limites, nom de niche), puis lance `niche` |
 | `/voice` | Après la niche, quand un brouillon ne sonne pas comme toi, ou pour changer de ton sur un post | Construit ta voix de base et tes registres par sujet ; note le ton d'une communauté avant ton premier commentaire ; apprend de chaque brouillon modifié ou refusé |
-| `/niche` | Pour chaque projet, puis environ une fois par mois | Personas, phrases du problème, communautés, questions qui reviennent, comptes à suivre, concurrents et leur façon d'écrire, ton qui marche, précautions |
+| `/niche` | Pour chaque projet, puis environ une fois par mois ; « élargis la niche X » pour aller plus loin | Personas, phrases du problème, communautés, questions qui reviennent, comptes à suivre, concurrents et leur façon d'écrire, ton qui marche, précautions. Cherche les communautés **par vagues** : d'abord la famille de mots et ce qu'elle évoque, puis, à ta demande, les mots trouvés dans la vague précédente |
+| `/brainstorm` | Quand tes idées de stratégie ne sont pas encore claires | Reformule chaque idée, la challenge une question à la fois, lui donne un statut (validée, écartée, en suspens) et une première action ; garde seulement ce qui est validé dans `strategy.md` |
 | `/reprenons` | Tous les jours | La session quotidienne complète |
 | `/veille` | Pendant la journée, avec `/loop` | Repère les fils frais à commenter |
 | `/reddit-comments` | Quand tu colles ta boîte de réception ou un fil | Trie les réponses et prépare tes commentaires |
@@ -148,11 +149,12 @@ Règle : on s'inspire, on ne copie jamais. Pas de phrase reprise à quelqu'un, e
 
 L'agent lit les fils, les communautés et les recherches publiques avec `reddit-reader`. Cet outil utilise une API Reddit non officielle, donc :
 
-- pas de rafale : au moins 2 secondes entre deux appels, au plus 10 à la suite ;
-- au premier signe de blocage, tout s'arrête pendant au moins une heure ;
+- 3 secondes entre deux appels, sans limite de nombre ;
+- une erreur 429 (« trop de requêtes ») arrête tout pendant au moins une heure ;
+- une erreur 403 est réessayée une fois ; si elle revient, tout s'arrête aussi pendant au moins une heure ;
 - il ne voit rien de lié à ton compte (profil, boîte de réception, abonnements).
 
-Les **règles d'une communauté** se lisent avec un petit script du repo, `scripts/read_rules.py`. Il réutilise la connexion anonyme de `reddit-reader` sans le modifier, avec le même rythme. Il ne lit pas le wiki ni la barre latérale : si une règle y renvoie, l'agent te demande un copier-coller.
+Les **règles d'une communauté** se lisent avec un petit script du repo, `scripts/read_rules.py`. Il réutilise la connexion anonyme de `reddit-reader` sans le modifier, avec le même rythme. Un autre script, `scripts/search_subs.py`, cherche des communautés **par leur nom et leur description** sur tout Reddit, pour une liste de mots. Il ne lit pas le wiki ni la barre latérale : si une règle y renvoie, l'agent te demande un copier-coller.
 
 Pour ce que ces outils ne voient pas (ton compte, un wiki), ou s'ils échouent, l'agent te donne un lien **old.reddit** à ouvrir : Ctrl+A, Ctrl+C, puis colle le texte dans Claude Code.
 
@@ -170,6 +172,7 @@ Tout ce qui te concerne est rangé dans le dossier `private/` du repo, **exclu d
 | `journal.md` | Chaque commentaire et post, avec son résultat (jamais réécrit) |
 | `watch.md` | Les propositions de la veille |
 | `subreddits/<sub>.md` | Une fiche par communauté : ses règles et ce qui s'y passe |
+| `strategy.md` | La stratégie marketing en cours, issue de `/brainstorm` (idées validées seulement) |
 | `self-promotion-slots.md` | Les communautés qui permettent de parler d'un projet à un endroit dédié |
 
 Ce qui est partagé entre nous : les skills (`.claude/skills/`), les agents (`.claude/agents/`), les modèles de fichiers (`templates/`), et les codes généraux de Reddit (`knowledge/reddit-codes.md`). Les fiches des communautés restent privées : chacun a ses propres niches, et ces fiches décrivent aussi ton activité.

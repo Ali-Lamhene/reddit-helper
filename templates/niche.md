@@ -18,6 +18,13 @@ What people type when they have the problem (not the project's topic). Used for 
 
 -
 
+## Search words
+
+Widened word list (word family, what the words evoke, spelling and language variants), by wave. Used for sub names (`scripts/search_subs.py`) and for questions.
+
+| Wave | Date | Words | Subs kept |
+| --- | --- | --- | --- |
+
 ## Subreddits
 
 ### Where future users ask their questions

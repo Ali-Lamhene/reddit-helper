@@ -43,6 +43,8 @@ Ask the person to paste `https://old.reddit.com/message/comments/` (and the next
 
 Start with the open proposals of `private/watch.md` (from the `veille` loop), dropping those now too old or crowded. Then pick the niche: the priority one, or rotate when there are several (do not open every niche every day). Read the niche file and run three to five `reddit-reader` calls: newest posts of its main subs, searches of its problem phrases (`--time week`). Offer only threads that are fresh (under a day), have few comments, and ask a question the person's data or experience answers. When nothing fits, say so in one line.
 
+Propose the next wave of `niche` ("Widen a niche") when a new word or place comes up (someone names a sub, a city, a community nobody searched), or when the niche's last wave is more than a month old and its stop rule is not reached. The person says yes or no; never run it without asking.
+
 ## 5. Karma comments
 
 Until the daily goal in `profile.md` is reached: fresh threads in the person's interests (from `profile.md`), where they have something real to say. Ask their real opinion on any personal topic before drafting. Draft with `reddit-comments`.

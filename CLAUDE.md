@@ -68,10 +68,13 @@ The `marketing-advisor` agent gives a fresh eye on a project: personas from dire
   - a user's public posts and comments, as a logged-out stranger sees them: `<py> -I scripts/read_profile.py <name> --limit 100` (this repo's script, same method as `read_rules.py` below, reads `oauth.reddit.com/user/<name>/overview`; add `"oauth.reddit.com"` to `allowed_domains`). The account page (`/about`: age, exact karma) is refused to anonymous sessions: karma still comes from the person.
   - the people of a niche and where else they post (niche skill, step 3b): `<py> -I scripts/find_people.py <sub> --query "<word>" --match "<regex>" --skip <own name>` (30 to 50 calls with its own pauses; results in `private/data/`; add `"oauth.reddit.com"` to `allowed_domains`)
   - a sub's rules: `<py> -I scripts/read_rules.py <sub>` (this repo's script: it reuses the reader's anonymous session without changing the reader, and reads `oauth.reddit.com/r/<sub>/about/rules`; add `"oauth.reddit.com"` to `allowed_domains`). It returns the rules only, not the sidebar or the wiki: when a rule points to the wiki, ask for a copy-paste of that page.
-- It uses an undocumented Reddit API, whose exact limits are unknown. Blocks come from bursts, so:
-  - **no burst**: at least 2 seconds between two calls, at most 10 calls in a row;
-  - **at the first sign of a block** (a 429 or 403 error, or several failures in a row): stop every call for at least an hour, say so in one line, and fall back to copy-paste;
-  - **exception**: a single 403 on one user's profile, followed by successful calls in the same series, is not a block (suspended or restricted accounts answer 403); note it and carry on. A 429, a 403 on a subreddit or thread, or two 403 in a row remain a block;
+  - subreddits whose name or description matches a list of words (niche skill, waves): `<py> -I scripts/search_subs.py <word> [<word> ...] --out private/data/search-subs-<niche>-<date>.json` (one call per word; add `"oauth.reddit.com"` to `allowed_domains`)
+- It uses an undocumented Reddit API, whose exact limits are unknown. Blocks come from bursts, so (rules decided by the person on 2026-12-01; 34 calls in a row passed without a block):
+  - **pace**: 3 seconds between two calls, no cap on the number of calls;
+  - **429** ("too many requests"): stop every call at once for at least an hour, say so in one line, and fall back to copy-paste;
+  - **403 on a subreddit, thread or search**: retry once after 3 seconds; a second 403 in a row is a block: stop for at least an hour, as for a 429;
+  - **403 on a user's profile**: a single one, followed by successful calls, is not a block (suspended or restricted accounts answer 403); note it and carry on. Two profiles in a row answering 403 are a block;
+  - **other failures**: several in a row are a block;
   - **no useless call**: never re-read a thread already read in the last hour.
   - The `veille` loop follows these rules with its own pace (set in `profile.md`).
 - It cannot read the inbox, a profile's account page (age, karma) or anything tied to the logged-in account.

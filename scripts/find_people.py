@@ -14,9 +14,9 @@ Usage, from the repo root, with reddit-reader's interpreter:
     <py> -I scripts/find_people.py <sub> --query "ontario" --query "canada" \
         --match "ontario|toronto|canad" --skip <your_username> [--threads 22] [--profiles 25]
 
-Pace: 3 seconds between calls, a 2-minute pause after every 10 calls. Stops at
-the first 429, at a 403 on a search or thread, or at two 403 in a row on
-profiles (a single 403 on one profile is a suspended or restricted account).
+Pace: 3 seconds between calls, no cap. Stops at the first 429. A 403 on a search
+or thread is retried once; a second 403 stops. A single 403 on one profile is a
+suspended or restricted account; two profiles in a row answering 403 stop.
 """
 
 from __future__ import annotations
@@ -39,25 +39,29 @@ class Reader:
         self.python = sys.executable
         self.scripts = reader / "scripts"
         self.calls = 0
-        self.series = 0
         self.last_profile_403 = False
 
-    def _run(self, args: list[str], profile: bool = False) -> str:
-        if self.series >= 10:
-            print("pause 120 s", flush=True)
-            time.sleep(120)
-            self.series = 0
+    def _call(self, args: list[str]) -> str:
         time.sleep(3)
         self.calls += 1
-        self.series += 1
         result = subprocess.run([self.python, *args], capture_output=True, text=True, cwd=REPO, timeout=120)
         out = result.stdout + result.stderr
-        if "429" in out:
+        if "HTTP 429" in out:
             raise SystemExit("429: Reddit is limiting this client; stop for at least an hour")
-        if "403" in out:
-            if not profile or self.last_profile_403:
-                raise SystemExit("403: possible block; stop for at least an hour")
-            self.last_profile_403 = True
+        return out
+
+    def _run(self, args: list[str], profile: bool = False) -> str:
+        out = self._call(args)
+        if "HTTP 403" in out:
+            if profile:
+                if self.last_profile_403:
+                    raise SystemExit("403 on two profiles in a row: possible block; stop for at least an hour")
+                self.last_profile_403 = True
+                return out
+            print("403, retrying once", flush=True)
+            out = self._call(args)
+            if "HTTP 403" in out:
+                raise SystemExit("second 403 in a row: possible block; stop for at least an hour")
         elif profile:
             self.last_profile_403 = False
         return out

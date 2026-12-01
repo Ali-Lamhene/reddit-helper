@@ -30,7 +30,7 @@ From the "Rotation" section of `watch.md` and the lists in `profile.md` (communi
 
 ## 3. Read
 
-Follow the rules of `CLAUDE.md` for `reddit-reader`: at least 2 seconds between calls, never more than 10 in a row, never re-read a thread already read in the last hour. At the first 429 or 403 error, or two failures in a row: stop the pass, set "Blocked until" to one hour later, say so in one line.
+Follow the rules of `CLAUDE.md` for `reddit-reader`: 3 seconds between calls, never re-read a thread already read in the last hour. At a 429, at a second 403 in a row (a first 403 is retried once), or two other failures in a row: stop the pass, set "Blocked until" to one hour later, say so in one line.
 
 ## 4. Keep only what deserves a comment
 

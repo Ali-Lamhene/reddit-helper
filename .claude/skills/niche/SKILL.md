@@ -1,11 +1,13 @@
 ---
 name: niche
-description: Explore a project's niche on Reddit - the phrases people use when they have the problem, the subreddits where they ask, where the project may be mentioned, recurring questions with their exact words, accounts to watch and competitors - into private/niches/<niche>.md. Use after init-reddit for each project, when a niche file is older than about a month, or when the person asks where to find users for a project.
+description: Explore a project's niche on Reddit - the phrases people use when they have the problem, the subreddits where they ask, where the project may be mentioned, recurring questions with their exact words, accounts to watch and competitors - into private/niches/<niche>.md; and widen it later, wave by wave, from the words found. Use after init-reddit for each project, when a niche file is older than about a month, when the person asks where to find users for a project, or when they ask to widen a niche ("élargis la niche X").
 ---
 
 # niche
 
-Explore one niche at a time. Read the project's block in `profile.md` first. Template: `templates/niche.md`. Keep `reddit-reader` volume low: about ten calls for a full exploration, a couple of seconds apart.
+Explore one niche at a time. Read the project's block in `profile.md` first. Template: `templates/niche.md`. Follow the pace and stop rules of "Reading Reddit" in `CLAUDE.md` (3 seconds between calls, no cap).
+
+When the person asks to widen a niche that already has a file, run only "Widen a niche: the next wave" below.
 
 ## 1. Who, which problem, and the paths to them
 
@@ -33,8 +35,17 @@ Searching with our own words finds only the people who talk like us, and only th
 
 List 5 to 10 phrases people type when they have the problem, built from the words read in step 1b (e.g. for a budgeting app: "how do i stop overspending", "split bills with roommates", "track expenses without a spreadsheet"). Ask the person to add theirs.
 
+Never search only with our own wording. Build a **widened word list** for the niche and use it for both the sub names (step 3) and the questions:
+
+- **the word family**: synonyms, plurals, names in other languages (e.g. amazigh, imazighen, berber, tamazight, kabyle);
+- **what the words evoke**: places, peoples, countries, cities, tools, hobbies where the persona lives (e.g. kabyle → algeria, algerians, tizi-ouzou);
+- **spelling and language variants**: "tifinagh", "tifinaɣ", "berber alphabet", "écriture berbère".
+
+Write the list in the niche file ("Search words", with the wave it belongs to). The questions are then searched with these words as people really write them, not as we would.
+
 ## 3. Find the subreddits
 
+- **Wave 1**: search the sub names and descriptions for every word of the widened list: `scripts/search_subs.py <word> [<word> ...] --out private/data/search-subs-<niche>-<date>.json` (one call per word). Expect mostly noise (word collisions, off-topic subs): about 2% of the results were kept in the first test. Keep a sub when the persona is there (filter below), then check it as in the last point of this step.
 - Start from the subs the person knows and the obvious ones for the topic.
 - Search the problem phrases inside the most likely subs (`search_subreddit.py <sub> "<phrase>" --sort new --time year`), and in big general ones where people ask for advice. Threads that match point to subs nobody thought of.
 - `reddit-reader` only searches inside one sub. For a wider net, a web search such as `site:reddit.com "<phrase>"` can reveal more subs.
@@ -51,7 +62,7 @@ Searching by topic finds where people talk about the topic, not where the future
 5. **Never contact them cold.** The list shows where to go and whom to watch; the best ones go to "Accounts to watch", with what they asked and whether they invited contact.
 6. Keep the raw lists (names, evidence, counts) in `private/` only, never in the repo.
 
-Pace: the whole method is 30 to 50 calls, in series of 10 with a pause of a couple of minutes between series, 3 seconds between calls, and the stop rules of `CLAUDE.md`.
+Pace: the whole method is 30 to 50 calls, 3 seconds apart, with the stop rules of `CLAUDE.md`.
 
 ## 3c. For every sub kept: who is there, and is there a path to the project?
 
@@ -93,6 +104,16 @@ Members who answer well and are listened to, and people who asked the question t
 ## 7. Cautions
 
 Legal or reputational limits of the topic (regulated sectors such as gambling, finance or health; forbidden wording such as presenting something as income or guaranteed). Ask the person and note them.
+
+## Widen a niche: the next wave
+
+Run on the person's request ("élargis la niche X"), or when `reprenons` proposed it and they said yes. One wave at a time; never chain waves without asking.
+
+1. **New words from the last wave**: read the names and descriptions of the subs kept in the last wave, and the threads read since; list the words not searched yet (e.g. algeria → algerian → alger, oran, tizi-ouzou). Add the words the person gives. Show the list and let the person cut it.
+2. **Search**: `scripts/search_subs.py` with the new words; then the questions with the same words inside the main subs.
+3. **Filter: is the persona there?** Keep a sub when the persona is present, by **topic** (the problem, the language, the script, the culture of the niche) or by **population** (a city, region or diaspora where the persona lives, even if the sub talks about rent or football). Judge the population with care: in the first test, a Kabyle city (Tizi-Ouzou) was a target while a mostly Arabic-speaking one (Oran) was noise. Ask the person when unsure.
+4. **Check and sort** the kept subs as in steps 3c and 3e (rules, activity, path to the project), and add them to the niche file with the wave number and date. Propose the best ones to join.
+5. **Stop rule**: when a wave brings no sub kept, the niche is widened enough; say so and note it in the niche file.
 
 ## Writing
 
