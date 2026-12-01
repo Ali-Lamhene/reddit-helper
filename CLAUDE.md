@@ -23,6 +23,7 @@ It is not a code project. Nothing here is built or deployed.
   - `journal.md`: every comment and post, with its outcome (appended, never rewritten);
   - `watch.md`: the `veille` loop's proposals, rotation and threads already seen;
   - `subreddits/<sub>.md`: one file per subreddit, its rules and what was observed there (template `templates/subreddit.md`);
+  - `strategy.md`: the marketing strategy in force, from the `brainstorm` skill (validated ideas only);
   - `self-promotion-slots.md`: subreddits that allow mentioning a project in a dedicated place.
 - If `private/profile.md` does not exist, the person has not been set up: offer `init-reddit` before anything else.
 - Never copy private data (usernames, projects, history) into the repo. Examples in shared files stay anonymous.
@@ -38,6 +39,7 @@ It is not a code project. Nothing here is built or deployed.
 - `reddit-post`: post drafts (title, body, optional image).
 - `account-health`: check the account is not filtered or shadowbanned.
 - `reddit-stop`: close a session (journal, watch loop, `state.md` with open topics), then the person types `/exit`.
+- `brainstorm`: think out loud with the person on their strategy; reformulate, challenge, keep only validated ideas in `private/strategy.md`.
 - `veille`: watch Reddit during the day and list fresh threads worth a comment, run with `/loop` (e.g. `/loop 30m /veille`) until the person stops it.
 
 The `reddit-advisor` agent knows Reddit's codes and each subreddit's rules. **Call it yourself**, without waiting to be asked, before any post, any text that mentions one of the person's projects, and any first comment in a subreddit new to the person. Not for ordinary comments in known subreddits.
